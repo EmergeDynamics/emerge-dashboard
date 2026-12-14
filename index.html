@@ -115,6 +115,13 @@
   .cat-head p{margin:0;color:var(--muted);font-size:15.5px;max-width:620px}
   .keys{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
   .key{font-family:var(--mono);font-size:12.5px;color:var(--navy);background:#f3f1ec;border:1px solid var(--divider);border-radius:2px;padding:4px 9px;white-space:nowrap}
+  .key[data-target]{cursor:pointer}
+  .key[data-target]:hover{border-color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+  .card{scroll-margin-top:16px}
+  .card:focus{outline:none}
+  .card.flash{animation:cardflash 2.2s ease-out}
+  @keyframes cardflash{0%,35%{box-shadow:0 0 0 3px var(--blue)}100%{box-shadow:0 0 0 3px rgba(27,77,122,0)}}
+  @media (prefers-reduced-motion: reduce){.card.flash{animation:none;box-shadow:0 0 0 3px var(--blue)}}
   .chev{width:40px;height:40px;border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--navy);transition:transform .2s}
   .cat-head[aria-expanded="true"] .chev{transform:rotate(45deg)}
   .cat-body{padding:4px 32px 32px;border-top:1px solid var(--divider)}
@@ -501,37 +508,43 @@
    "label": "Prime rate",
    "value": "7.25%",
    "sub": "Up 0.25 on Dec 10",
-   "section": "lending"
+   "section": "lending",
+   "target": "Bank Prime Rate"
   },
   {
    "label": "Inflation (CPI)",
    "value": "3.7%",
    "sub": "November, year over year",
-   "section": "economy"
+   "section": "economy",
+   "target": "Consumer Price Index (CPI)"
   },
   {
    "label": "Private-sector jobs",
    "value": "+6K",
    "sub": "November, preliminary",
-   "section": "economy"
+   "section": "economy",
+   "target": "Private-Sector Payrolls, Monthly Change"
   },
   {
    "label": "U-6 unemployment",
    "value": "7.5%",
    "sub": "November; 2015–19 avg 8.7%",
-   "section": "economy"
+   "section": "economy",
+   "target": "U-6 Unemployment Rate (includes involuntary part-time)"
   },
   {
    "label": "Private company sale multiple",
    "value": "7.0x",
    "sub": "Average EBITDA multiple, Q2 2026",
-   "section": "ma"
+   "section": "ma",
+   "target": "Average Purchase Multiple (TEV / EBITDA)"
   },
   {
    "label": "Consumer sentiment",
    "value": "55.7",
    "sub": "December; 2015–19 avg 95.2",
-   "section": "consumer"
+   "section": "consumer",
+   "target": "Consumer Sentiment (University of Michigan)"
   }
  ],
  "sections": [
@@ -542,9 +555,18 @@
    "title": "Economy",
    "summary": "Interest rates, consumer prices, business costs, growth, the dollar and federal borrowing, markets, employment, and a business failure pressure index.",
    "keys": [
-    "CPI 3.7%",
-    "10-yr Treasury 4.97%",
-    "U-6 unemployment 7.5%"
+    {
+     "text": "CPI 3.7%",
+     "target": "Consumer Price Index (CPI)"
+    },
+    {
+     "text": "10-yr Treasury 4.97%",
+     "target": "10-Year Treasury Yield"
+    },
+    {
+     "text": "U-6 unemployment 7.5%",
+     "target": "U-6 Unemployment Rate (includes involuntary part-time)"
+    }
    ],
    "groups": [
     {
@@ -4771,9 +4793,18 @@
    "title": "M&A and valuations",
    "summary": "Purchase multiples by deal size and industry, transaction volume, buyer return targets, and how acquisitions are financed. Public headline figures only.",
    "keys": [
-    "Sale multiple 7.0x",
-    "Main Street 2,132 deals",
-    "Seller notes 10–18%"
+    {
+     "text": "Sale multiple 7.0x",
+     "target": "Average Purchase Multiple (TEV / EBITDA)"
+    },
+    {
+     "text": "Main Street 2,132 deals",
+     "target": "Small-Business Cash-Flow Multiples"
+    },
+    {
+     "text": "Seller notes 10–18%",
+     "target": "How Buyers Paid, by Deal Size"
+    }
    ],
    "groups": [
     {
@@ -5067,9 +5098,18 @@
    "title": "Commercial lending",
    "summary": "The prime rate, what small businesses report paying, bank lending standards, and market terms for senior, asset-based, mezzanine and receivables financing.",
    "keys": [
-    "Prime 7.25%",
-    "Owners pay 8.9%",
-    "ABL advance 88% of AR"
+    {
+     "text": "Prime 7.25%",
+     "target": "Bank Prime Rate"
+    },
+    {
+     "text": "Owners pay 8.9%",
+     "target": "Average Rate on Short-Term Business Loans"
+    },
+    {
+     "text": "ABL advance 88% of AR",
+     "target": "ABL Advance Rates and Pricing"
+    }
    ],
    "groups": [
     {
@@ -5589,9 +5629,18 @@
    "title": "Consumers",
    "summary": "Consumer sentiment, card delinquencies, housing inventory by region, mortgage rates, spending by sector, and small business formation and bankruptcies.",
    "keys": [
-    "Sentiment 55.7",
-    "Card delinquency 2.83%",
-    "Retail sales +6.8%"
+    {
+     "text": "Sentiment 55.7",
+     "target": "Consumer Sentiment (University of Michigan)"
+    },
+    {
+     "text": "Card delinquency 2.83%",
+     "target": "Credit Card Delinquency Rate"
+    },
+    {
+     "text": "Retail sales +6.8%",
+     "target": "Retail and Restaurant Sales, Change from a Year Earlier"
+    }
    ],
    "groups": [
     {
@@ -6578,6 +6627,7 @@
   var TODAY = new Date(); TODAY.setHours(0,0,0,0);
   var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   function el(tag, cls, html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
+  function slug(t){ return 'm-'+String(t).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); }
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   var store = { get:function(k){ try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;} }, set:function(k,v){ try{localStorage.setItem(k,JSON.stringify(v));}catch(e){} } };
   var DEF_RANGE = D.defaultRange || '5y';
@@ -6796,7 +6846,7 @@
   /* ---------- card ---------- */
   var charted=[];
   function card(m){
-    var c=el('article','card'+(m.wide?' wide':''));
+    var c=el('article','card'+(m.wide?' wide':'')); c.id=slug(m.title); c.tabIndex=-1;
     c.appendChild(el('p','eyebrow',esc(m.eyebrow)));
     c.appendChild(el('h4',null,esc(m.title)));
     c.appendChild(el('div','value',esc(m.display)+(m.unitNote?'<small>'+esc(m.unitNote)+'</small>':'')));
@@ -6867,13 +6917,13 @@
     var sec=el('section','cat'); sec.id=s.id;
     var bodyId='body-'+s.id, head=el('button','cat-head'); head.type='button'; head.setAttribute('aria-expanded','false'); head.setAttribute('aria-controls',bodyId);
     head.innerHTML='<div><p class="eyebrow">'+esc(s.num)+' · '+esc(s.eyebrow)+'</p><h2>'+esc(s.title)+'</h2><p>'+esc(s.summary)+'</p></div>'
-      +'<div class="keys" aria-hidden="true">'+s.keys.map(function(k){return '<span class="key">'+esc(k)+'</span>';}).join('')+'</div>'
+      +'<div class="keys" aria-hidden="true">'+s.keys.map(function(k){ var tx=typeof k==='string'?k:k.text, tg=typeof k==='string'?'':k.target; return '<span class="key"'+(tg?' data-target="'+esc(tg)+'" title="Go to '+esc(tg)+'"':'')+'>'+esc(tx)+'</span>';}).join('')+'</div>'
       +'<span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></span>';
     var body=el('div','cat-body'); body.id=bodyId; body.hidden=true;
     s.groups.forEach(function(g){ body.appendChild(el('h3','group-title',esc(g.title))); var grid=el('div','grid'); g.metrics.forEach(function(m){ grid.appendChild(card(m)); }); body.appendChild(grid); });
     sec.appendChild(head); sec.appendChild(body); host.appendChild(sec);
     heads.push({id:s.id, head:head, body:body});
-    head.addEventListener('click',function(){ setOpen(s.id, head.getAttribute('aria-expanded')!=='true'); });
+    head.addEventListener('click',function(e){ var k=e.target.closest?e.target.closest('.key[data-target]'):null; if(k){ goTo(k.getAttribute('data-target'), s.id); return; } setOpen(s.id, head.getAttribute('aria-expanded')!=='true'); });
   });
   drawCharts();
   function setOpen(id, open, scroll){
@@ -6881,8 +6931,18 @@
     store.set('ed-dash-open', heads.filter(function(h){return !h.body.hidden;}).map(function(h){return h.id;}));
     if(scroll) document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
   }
+  function goTo(title, sec){
+    var c=title?document.getElementById(slug(title)):null;
+    if(!c){ if(title && window.console) console.warn('No card titled '+title); setOpen(sec,true,true); return; }
+    var cs=c.closest('section.cat'); setOpen(cs.id,true);
+    var rm=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    c.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'});
+    c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash');
+    try{ c.focus({preventScroll:true}); history.replaceState(null,'','#'+c.id); }catch(e){}
+  }
   saved.forEach(function(id){ setOpen(id,true); });
-  if(location.hash){ var hid=location.hash.slice(1); if(heads.some(function(h){return h.id===hid;})) setOpen(hid,true); }
+  if(location.hash){ var hid=location.hash.slice(1); if(heads.some(function(h){return h.id===hid;})) setOpen(hid,true);
+    else { var hc=document.getElementById(hid); if(hc && hc.classList.contains('card')){ setOpen(hc.closest('section.cat').id,true); setTimeout(function(){ hc.scrollIntoView({block:'start'}); },60); } } }
   document.getElementById('expand-all').onclick=function(){ heads.forEach(function(h){ setOpen(h.id,true); }); };
   document.getElementById('collapse-all').onclick=function(){ heads.forEach(function(h){ setOpen(h.id,false); }); };
   var rbtn=[].slice.call(document.querySelectorAll('.range button'));
@@ -6894,8 +6954,8 @@
   D.headline.forEach(function(h){
     var t=el('button','tile'); t.type='button';
     t.innerHTML='<span class="t-label">'+esc(h.label)+'</span><span class="t-value">'+esc(h.value)+'</span><span class="t-sub">'+esc(h.sub)+'</span>';
-    t.setAttribute('aria-label', h.label+' '+h.value+', '+h.sub+'. Open section.');
-    t.onclick=function(){ setOpen(h.section,true,true); }; strip.appendChild(t);
+    t.setAttribute('aria-label', h.label+' '+h.value+', '+h.sub+'. Go to the chart.');
+    t.onclick=function(){ goTo(h.target, h.section); }; strip.appendChild(t);
   });
 
   /* ---------- upcoming releases ---------- */
