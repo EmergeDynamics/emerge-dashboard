@@ -202,6 +202,14 @@
   .sub-card h2{margin-bottom:12px}
   .sub-card p{color:var(--muted);margin:0 0 12px}
   .field label{display:block;font-weight:600;color:var(--navy);font-size:15px;margin-bottom:6px}
+  .field{margin-top:14px}
+  .frow{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  .frow .field{margin-top:0}
+  .opt{font-weight:400;color:var(--muted)}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .field input[type=text],.field select{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #cfcac0;border-radius:3px;background:#fff;color:var(--navy)}
+  .field input[type=text]:focus,.field select:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+  @media (max-width:560px){.frow{grid-template-columns:1fr;gap:14px 0}}
   .field input[type=email]{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1px solid #cfcac0;border-radius:3px;background:#fff;color:var(--navy)}
   .field input[type=email]:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
   fieldset{border:0;padding:0;margin:18px 0 0}
@@ -337,26 +345,38 @@
       <div class="sub-card">
         <div>
           <p class="eyebrow">Stay current</p>
-          <h2 id="sub-title">Get updates when new data is released.</h2>
-          <p>A short email when the dashboard changes, listing what moved and what it means for business owners. Choose the areas you want to follow.</p>
-          <p class="fine">Your email is used only to send these updates. You can unsubscribe at any time.</p>
+          <h2 id="sub-title">Get the weekly update by email.</h2>
+          <p>A short email each week listing what changed on the dashboard and what it means for business owners.</p>
+          <p class="fine">We will send a confirmation email first. Your details are used only for these updates and occasional news from Emerge Dynamics, and you can unsubscribe at any time.</p>
         </div>
-        <form id="subscribe-form" novalidate>
+        <form id="subscribe-form" action="https://crm.zoho.com/crm/WebToLeadForm" method="POST" accept-charset="UTF-8" novalidate>
+          <!-- Zoho CRM webform "Small Business Dashboard Updates" (Leads). Keep these hidden fields unchanged. -->
+          <input type="hidden" name="xnQsjsdp" value="1b69f652d4c38bd09dd8faad0accf94d20f21af0f79c9b9eeef58fdd621c2d3e">
+          <input type="hidden" name="zc_gad" value="">
+          <input type="hidden" name="xmIwtLD" value="e427d5f2a7546aadbe93efb2d486b47148178f545f75ebb8e2063e503c65e21ffc01b1639865f8555ab97e51a52cd5fd">
+          <input type="hidden" name="actionType" value="TGVhZHM=">
+          <input type="hidden" name="returnURL" value="https://emergedynamics.com/dashboard/?subscribed=1#subscribe">
+          <input type="hidden" name="LEADCF6" value="Dashboard Subscriber">
+          <input type="hidden" name="LEADCF11" value="Small Business Dashboard sign-up">
+          <div class="hp" aria-hidden="true"><input type="text" name="aG9uZXlwb3Q" value="" tabindex="-1" autocomplete="off"></div>
+          <div class="frow">
+            <div class="field">
+              <label for="sub-first">First name</label>
+              <input type="text" id="sub-first" name="First Name" autocomplete="given-name" maxlength="40">
+            </div>
+            <div class="field">
+              <label for="sub-last">Last name</label>
+              <input type="text" id="sub-last" name="Last Name" autocomplete="family-name" maxlength="80" required>
+            </div>
+          </div>
           <div class="field">
             <label for="sub-email">Email address</label>
-            <input type="email" id="sub-email" name="email" autocomplete="email" required placeholder="you@company.com">
+            <input type="email" id="sub-email" name="Email" autocomplete="email" maxlength="100" required placeholder="you@company.com">
           </div>
-          <fieldset>
-            <legend>Areas</legend>
-            <div class="checks" id="sub-areas"></div>
-          </fieldset>
-          <fieldset>
-            <legend>How often</legend>
-            <div class="checks">
-              <label><input type="radio" name="frequency" value="as-released" checked> As new data is released</label>
-              <label><input type="radio" name="frequency" value="weekly"> Weekly summary</label>
-            </div>
-          </fieldset>
+          <div class="field">
+            <label for="sub-rev">Company revenue <span class="opt">(optional)</span></label>
+            <select id="sub-rev" name="LEADCF3"><option value="-None-">Select a range</option><option value="Under $3M">Under $3M</option><option value="$3M–$10M">$3M–$10M</option><option value="$10M–$20M">$10M–$20M</option><option value="$20M–$50M">$20M–$50M</option><option value="$50M–$200M">$50M–$200M</option><option value="Over $200M">Over $200M</option><option value="Not shared">Not shared</option></select>
+          </div>
           <div class="sub-actions">
             <button class="btn" type="submit">Subscribe</button>
           </div>
@@ -410,16 +430,11 @@
 <!--
   DASHBOARD DATA
   To update: edit only this JSON block. Series are {start, freq, values} (oldest to newest; null for a period with no published figure). "next" gives the next release (date as YYYY-MM-DD when known).
-  To connect sign-ups: set "subscribe.endpoint" to your email provider's form URL (e.g. Mailchimp, HubSpot, ConvertKit).
+  Sign-ups post to the Zoho CRM webform "Small Business Dashboard Updates" (see the subscribe form markup); they are not configured here.
 -->
 <script id="dashboard-data" type="application/json">
 {
  "updated": "December 14, 2026",
- "subscribe": {
-  "endpoint": "",
-  "method": "POST",
-  "emailField": "email"
- },
  "defaultRange": "5y",
  "takeaways": [
   {
@@ -6526,17 +6541,17 @@
   var mh=document.getElementById('methods');
   D.methods.forEach(function(m){ mh.appendChild(el('details',null,'<summary>'+esc(m.title)+'</summary><p>'+esc(m.body)+'</p>')); });
 
-  /* ---------- subscribe ---------- */
-  var areas=document.getElementById('sub-areas');
-  D.sections.forEach(function(s){ areas.appendChild(el('label',null,'<input type="checkbox" name="interests" value="'+esc(s.id)+'" checked> '+esc(s.title))); });
-  var form=document.getElementById('subscribe-form'), msg=document.getElementById('sub-msg'), cfg=D.subscribe||{};
-  if(cfg.emailField) document.getElementById('sub-email').name=cfg.emailField;
+  /* ---------- subscribe (posts to the Zoho CRM webform) ---------- */
+  var form=document.getElementById('subscribe-form'), msg=document.getElementById('sub-msg');
+  if(/[?&]subscribed=1/.test(location.search)){
+    msg.textContent='Thank you. Check your inbox for a confirmation email and click Confirm subscription to start receiving the weekly update.';
+    var sub=document.getElementById('subscribe'); if(sub) setTimeout(function(){ sub.scrollIntoView({block:'start'}); },60);
+  }
   form.addEventListener('submit',function(e){
-    var em=document.getElementById('sub-email'); msg.className='sub-msg';
-    if(!em.value || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value)){ e.preventDefault(); msg.className='sub-msg err'; msg.textContent='Enter a valid email address.'; em.focus(); return; }
-    if(!form.querySelector('input[name=interests]:checked')){ e.preventDefault(); msg.className='sub-msg err'; msg.textContent='Choose at least one area.'; return; }
-    if(cfg.endpoint){ form.action=cfg.endpoint; form.method=cfg.method||'POST'; return; }
-    e.preventDefault(); msg.className='sub-msg err'; msg.textContent='Email sign-up is not connected yet. Please use the contact page in the meantime.';
+    var em=document.getElementById('sub-email'), ln=document.getElementById('sub-last'); msg.className='sub-msg';
+    if(!ln.value.trim()){ e.preventDefault(); msg.className='sub-msg err'; msg.textContent='Enter your last name.'; ln.focus(); return; }
+    if(!em.value || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())){ e.preventDefault(); msg.className='sub-msg err'; msg.textContent='Enter a valid email address.'; em.focus(); return; }
+    em.value=em.value.trim(); msg.textContent='Sending\u2026';
   });
 })();
 </script>
