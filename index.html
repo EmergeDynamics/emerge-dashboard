@@ -137,6 +137,8 @@
   .spark svg{display:block;width:100%;height:78px;overflow:visible}
   .reflab{position:absolute;right:0;font-family:var(--mono);font-size:10px;color:#8b7d68;background:rgba(255,255,255,.85);padding:0 3px;pointer-events:none;white-space:nowrap}
   .axis{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:#8b97a4;margin-top:4px}
+  .period{margin:10px 0 0;font-size:13.5px;line-height:1.5;color:var(--ink);background:#f7f6f3;border-radius:3px;padding:8px 10px}
+  .period b{color:var(--navy);font-weight:600}
   .legend{display:flex;gap:4px 14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:6px}
   .legend i{display:inline-block;width:14px;height:0;border-top:2px solid var(--navy);vertical-align:middle;margin-right:6px}
   .legend i.dash{border-top:2px dashed #a8946f}
@@ -3762,7 +3764,7 @@
         ]
        },
        "current": 0.1481,
-       "meaning": "The S&P 500 measured in bitcoin. One unit of the index buys almost twice as much bitcoin as a year ago because bitcoin has fallen further than stocks.",
+       "meaning": "The S&P 500 measured in bitcoin. Over the past year, one unit of the index has come to buy almost twice as much bitcoin, because bitcoin has fallen further than stocks.",
        "source": "S&P 500 (FRED) divided by Coinbase bitcoin price (FRED CBBTCUSD), month-end; latest December 11–12.",
        "next": {
         "text": "Daily market data",
@@ -4611,7 +4613,7 @@
        "display": "96",
        "unitNote": "Q4 2026; 100 = 2005–2026 average",
        "decimals": 0,
-       "deltaUnit": "",
+       "deltaUnit": " pts",
        "upIsGood": false,
        "freq": "q",
        "scaleNote": "Higher is worse. Readings above 100 mean more pressure on businesses than average.",
@@ -6595,6 +6597,29 @@
   }
   function refFmt(v,m){ return fmt(v/(m.scale||1)*(m.scale||1), m); }
 
+
+  /* ---------- automatic summary of the period shown ---------- */
+  function signed(v,m,dec){ var s=Math.abs(v).toLocaleString('en-US',{maximumFractionDigits:dec,minimumFractionDigits:dec}); return (m.deltaPrefix||'')+s+(m.deltaUnit!=null?m.deltaUnit:''); }
+  function periodLine(m, vals, lab){
+    var idx=[]; vals.forEach(function(v,i){ if(v!=null) idx.push(i); }); if(idx.length<2) return null;
+    var i0=idx[0], i1=idx[idx.length-1], v0=vals[i0], v1=vals[i1], sc=m.scale||1, dec=m.decimals==null?1:m.decimals;
+    var hi=i0, lo=i0; idx.forEach(function(i){ if(vals[i]>vals[hi]) hi=i; if(vals[i]<vals[lo]) lo=i; });
+    var d=(v1-v0)*sc, tiny=Math.abs(d)<Math.pow(10,-dec)/2;
+    var qty=!!(m.prefix||m.thousands||(m.suffix&&!/%|pts/.test(m.suffix)));
+    var s='<b>'+esc(lab[i0])+' to '+esc(lab[i1])+':</b> ';
+    if(tiny) s+='little changed';
+    else { s+=(d>0?'up ':'down ')+esc(signed(d,m,dec)); if(qty && v0>0) s+=' ('+(d>0?'+':'\u2212')+Math.abs((v1/v0-1)*100).toFixed(0)+'%)'; }
+    s+='. Low '+esc(fmt(vals[lo],m))+' ('+esc(lab[lo])+'), high '+esc(fmt(vals[hi],m))+' ('+esc(lab[hi])+').';
+    return el('p','period',s);
+  }
+  function periodBars(m, vals, lab){
+    var xs=vals.filter(function(v){return v!=null;}); if(xs.length<2) return null;
+    var avg=xs.reduce(function(a,b){return a+b;},0)/xs.length, neg=xs.filter(function(v){return v<0;}).length;
+    var s='<b>'+esc(lab[0])+' to '+esc(lab[lab.length-1])+':</b> averaged '+(avg<0?'\u2212':'+')+Math.round(Math.abs(avg)).toLocaleString('en-US')+(m.suffix||'')+' a month';
+    s+=neg?('; '+neg+' month'+(neg>1?'s':'')+' with job losses.'):'; no months with job losses.';
+    return el('p','period',s);
+  }
+
   /* ---------- line chart ---------- */
   function lineViz(m){
     var V=view(m), vals=V.vals, lab=V.lab, cmp=V.cmp, n=vals.length;
@@ -6647,6 +6672,7 @@
     sp.addEventListener('keydown',function(e){ if(e.key==='ArrowLeft'){ki=Math.max(0,ki-1);show(ki);e.preventDefault();} if(e.key==='ArrowRight'){ki=Math.min(n-1,ki+1);show(ki);e.preventDefault();} });
     wrap.appendChild(sp);
     wrap.appendChild(el('div','axis','<span>'+esc(lab[0])+'</span><span>'+esc(lab[n-1])+'</span>'));
+    var pl=periodLine(m, vals, lab);
     var lg=[];
     if(cmp) lg.push('<span><i></i>'+esc(m.selfLabel||'This measure')+'</span><span><i class="dash"'+(m.compare.color?' style="border-top:2px '+(m.compare.dash===false?'solid':'dashed')+' '+m.compare.color+'"':'')+'></i>'+esc(m.compare.label)+'</span>');
     if(nm) lg.push('<span><i class="ref"></i>'+esc(nm.byMonth?(per+' level, same month'):(nm.label||per+' average'))+'</span>');
@@ -6655,6 +6681,7 @@
     if(m.zeroLine) lg.push('<span><i class="zero"></i>'+esc(m.zeroLine)+'</span>');
     if(m.zones) lg.push('<span><i class="zone"></i>'+esc(m.zones.above)+'</span>');
     if(lg.length) wrap.appendChild(el('div','legend',lg.join('')));
+    if(pl) wrap.appendChild(pl);
     return wrap;
   }
 
@@ -6680,6 +6707,7 @@
     wrap.appendChild(sp);
     wrap.appendChild(el('div','axis','<span>'+esc(lab[0])+'</span><span>'+esc(lab[n-1])+'</span>'));
     if(pre) wrap.appendChild(el('div','legend','<span><i class="sw" style="background:#0e2a44"></i>Gain</span><span><i class="sw" style="background:#9b2c2c"></i>Loss</span><span><i class="pre"></i>Preliminary, subject to revision</span>'+(m.normal?'<span><i class="ref"></i>2015–19 average (+'+Math.round(m.normal.avg)+'K)</span>':'')));
+    var pb=periodBars(m, vals, lab); if(pb) wrap.appendChild(pb);
     return wrap;
   }
 
