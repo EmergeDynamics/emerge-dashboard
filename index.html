@@ -1966,14 +1966,14 @@
         "at": 2.0,
         "label": "Fed 2% target"
        },
-       "meaning": "We estimate inflation at 5.6% in the year to September if the CPI measured homeowner costs the way it did before 1983. The official CPI rose 3.7% in that period. Before 1983, the CPI used home prices and mortgage interest for homeowner costs. It now uses an estimate of what an owned home would rent for. When mortgage rates fall, our measure runs below the official CPI.",
+       "meaning": "We estimate inflation at 5.6% in the year to September if the CPI measured homeowner costs the way it did before 1983. The official CPI rose 3.7% in that period. Before 1983, the CPI counted home prices and mortgage interest as homeowner costs. It now uses an estimate of what an owned home would rent for, which leaves out the rise in the cost of buying a home. Some economists consider the older method a more accurate measure of what households pay. When mortgage rates fall, our measure runs below the official CPI.",
        "source": "Emerge Dynamics calculation (see methods). Inputs: BLS CPI and owners' equivalent rent, FHFA house price index, Freddie Mac 30-year mortgage rate. Based on Bolhuis, Cramer, Schulz and Summers (NBER, 2024), simplified.",
        "next": {
         "text": "With FHFA October home prices, Dec 29, 2026",
         "date": "2026-12-29",
         "status": "expected"
        },
-       "owner": "Employees who are buying homes face cost increases closer to 5.6% than to 3.7%. Owners should expect wage requests to run above the official CPI."
+       "owner": "Owners who judge real growth against the official CPI may overstate it. A $30 million company whose sales rose 5% in the year to September grew 1.3% after official inflation and shrank 0.6% after inflation on this measure."
       }
      ]
     },
@@ -3749,14 +3749,30 @@
         ]
        },
        "current": 1.859,
-       "meaning": "One unit of the S&P 500 buys 1.86 ounces of gold. The ratio has risen since early 2026 because gold has fallen faster than stocks.",
+       "meaning": "One unit of the S&P 500 bought 1.86 ounces of gold on December 11, down from 2.00 at the November close. Gold is a form of money whose supply no central bank can expand. Some investors use this ratio to measure how much real value stocks have created, apart from the dollar's loss of purchasing power. The 10Y view shows the ratio up 3% from December 2016 to November 2026, while the index rose 228% in dollars. The default 5Y view shows a 22% decline since November 2021. The ratio has risen since February because gold has fallen 28% while stocks rose 3%.",
        "source": "S&P 500 (FRED) divided by COMEX front-month gold, month-end. Latest December 11.",
        "next": {
         "text": "Daily market data",
         "date": null,
         "status": "ongoing"
        },
-       "owner": "This ratio matters to owners in their role as investors. It shows whether stocks or gold has kept more purchasing power for company cash or personal savings."
+       "owner": "A company worth $20 million at the end of 2021 and $30 million today has gained 50% in dollars. Gold has more than doubled since then, so measured in gold the company has lost 28%.",
+       "facts": [
+        [
+         "S&P 500, December 11 close",
+         "7,066"
+        ],
+        [
+         "Gold, December 11 (COMEX front month)",
+         "$3,800 per ounce"
+        ]
+       ],
+       "terms": [
+        [
+         "COMEX front month",
+         "The gold futures contract nearest to delivery on the COMEX exchange in New York, the standard U.S. gold price."
+        ]
+       ]
       },
       {
        "type": "line",
@@ -3895,18 +3911,32 @@
         ]
        },
        "current": 0.1481,
-       "meaning": "Measured in bitcoin, the index is worth 0.148 BTC. Over the past year, the index has come to buy almost twice as much bitcoin, because bitcoin has fallen further than stocks.",
+       "meaning": "Measured in bitcoin, the index was worth 0.148 BTC on December 11, up from 0.124 at the end of November. No central bank controls bitcoin's supply, which follows a fixed schedule. Some investors read it with the gold card to separate real gains in stock values from the effect of a weaker dollar. Over the 10Y range, the ratio fell 95% between December 2016 and November 2026. Over the default 5Y range it rose 54%, because bitcoin's dollar price is about where it was in late 2021.",
        "source": "S&P 500 (FRED) divided by Coinbase bitcoin price (FRED CBBTCUSD), month-end. Latest December 11–12.",
        "next": {
         "text": "Daily market data",
         "date": null,
         "status": "ongoing"
        },
-       "owner": "Owners who hold or accept bitcoin can use this ratio to see how much value bitcoin has lost against stocks over the past year.",
+       "owner": "Over 10 years, bitcoin's dollar price rose about 49 times. A business valued at $20 million in December 2016 would now need a value near $980 million to match it in bitcoin terms.",
        "terms": [
         [
          "BTC",
          "Bitcoin."
+        ],
+        [
+         "Fixed supply schedule",
+         "Bitcoin's software caps the total at 21 million coins and releases new coins at a declining rate."
+        ]
+       ],
+       "facts": [
+        [
+         "S&P 500, December 11 close",
+         "7,066"
+        ],
+        [
+         "Bitcoin, December 11 (Coinbase)",
+         "$47,711"
         ]
        ]
       }
@@ -5072,7 +5102,7 @@
    "num": "02",
    "eyebrow": "M&A",
    "title": "M&A and valuations",
-   "summary": "This section tracks purchase multiples by deal size and industry, transaction volume, buyer return targets and deal financing. All figures are public headline numbers.",
+   "summary": "This section tracks purchase multiples by deal size and industry, transaction volume, deal financing, and the capital, return targets and add-on activity of private equity buyers. All figures are public headline numbers.",
    "keys": [
     {
      "text": "Sale multiple 7.0x",
@@ -5085,6 +5115,10 @@
     {
      "text": "Seller notes 10–18%",
      "target": "How Buyers Paid, by Deal Size"
+    },
+    {
+     "text": "Add-ons 74.9% of buyouts",
+     "target": "Add-ons as a Share of U.S. Private Equity Buyouts"
     }
    ],
    "groups": [
@@ -5433,6 +5467,220 @@
          "Internal rate of return: the annual return a buyer expects over the years it owns a company."
         ]
        ]
+      }
+     ]
+    },
+    {
+     "title": "Private equity buyers",
+     "metrics": [
+      {
+       "type": "fact",
+       "eyebrow": "Private equity capital · Annual",
+       "title": "Private Equity Dry Powder and Return Pressure",
+       "display": "$1.07T",
+       "unitNote": "U.S. private equity dry powder, Sept. 30, 2025 · PitchBook's latest public figure",
+       "facts": [
+        [
+         "Global buyout dry powder, end of 2025 (Bain)",
+         "$1.3 trillion"
+        ],
+        [
+         "Dry powder waiting two years or more (McKinsey)",
+         "Over 40%, 15 points above the five-year average"
+        ],
+        [
+         "Dry powder as a share of U.S. fund assets, March 2025 (PitchBook)",
+         "29.8% (10-year average: 35.5%)"
+        ],
+        [
+         "Median holding period at exit, 2025 (PitchBook)",
+         "6 years (2023: 7 · before 2020: 5.5)"
+        ],
+        [
+         "Distributions to fund investors (Bain)",
+         "Below 15% of NAV for four straight years, a record"
+        ],
+        [
+         "Annual EBITDA growth needed to return 2.5x in five years (Bain)",
+         "10% to 12% for a 2025 buyout · about 5% for a 2015 buyout"
+        ]
+       ],
+       "meaning": "U.S. private equity funds held a record $1.07 trillion of uninvested capital at the end of September 2025, PitchBook's latest public figure. Measured against the funds' total assets, that capital is below its 10-year average. McKinsey estimates that more than 40% of global dry powder has waited two years or more, which raises pressure on funds to invest it. Bain estimates that a buyout made in 2025 needs EBITDA growth of 10% to 12% a year to return 2.5 times its equity in five years. A 2015 buyout needed about 5%.",
+       "owner": "Private equity buyers now need faster EBITDA growth to reach their return targets. An owner with a documented plan to grow EBITDA 10% a year gives them a reason to pay more. An owner who keeps a rollover stake should expect a second sale about six years after the first.",
+       "terms": [
+        [
+         "Dry powder",
+         "Capital that investors have committed to private equity funds and that the funds have not yet invested."
+        ],
+        [
+         "NAV",
+         "Net asset value: a fund's own estimate of what the companies it holds are worth."
+        ],
+        [
+         "Distributions",
+         "Cash that funds return to their investors, mostly from selling companies."
+        ],
+        [
+         "Holding period",
+         "The time between a fund's purchase of a company and its sale."
+        ],
+        [
+         "Rollover stake",
+         "Part of the sale price that a seller reinvests in the company alongside the buyer."
+        ]
+       ],
+       "source": "PitchBook 2025 Annual US PE Breakdown (Jan. 13, 2026) and Q2 2026 US PE Breakdown. Bain & Company Global Private Equity Report 2026 (Feb. 23, 2026). McKinsey Global Private Markets Report 2026 (Feb. 10, 2026). Headline figures only.",
+       "next": {
+        "text": "PitchBook 2026 annual report mid-Jan 2027 · Bain report late Feb 2027",
+        "date": "2027-01-15",
+        "status": "expected"
+       }
+      },
+      {
+       "type": "ladder",
+       "eyebrow": "Deal type · Annual",
+       "title": "Add-ons as a Share of U.S. Private Equity Buyouts",
+       "display": "74.9%",
+       "unitNote": "January to September 2026 · share of buyout count",
+       "items": [
+        [
+         "2020",
+         69.1
+        ],
+        [
+         "2021",
+         71.1
+        ],
+        [
+         "2022",
+         75.9
+        ],
+        [
+         "2023",
+         74.7
+        ],
+        [
+         "2024",
+         73.1
+        ],
+        [
+         "2025",
+         72.9
+        ],
+        [
+         "2026 to Sept.",
+         74.9
+        ]
+       ],
+       "suffix": "%",
+       "decimals": 1,
+       "facts": [
+        [
+         "Add-on share of U.S. buyouts, 2010 (PitchBook)",
+         "56%"
+        ],
+        [
+         "Add-ons in GF Data's sample, 2021",
+         "26%"
+        ],
+        [
+         "Add-ons in GF Data's sample, first half of 2025",
+         "42%"
+        ],
+        [
+         "Add-ons in GF Data's sample, first half of 2026",
+         "36%"
+        ]
+       ],
+       "meaning": "Add-ons made up 74.9% of U.S. private equity buyouts from January to September 2026, near the 75.9% high of 2022. The share has stayed between 69% and 76% since 2020, up from 56% in 2010. GF Data's sample covers deals between $10 million and $500 million. In that sample, the add-on share rose from 26% in 2021 to 42% in the first half of 2025. It fell to 36% in the first half of 2026. We attribute most of the gap between the two sources to deal size. PitchBook counts add-ons of every size, and many fall below GF Data's $10 million floor.",
+       "owner": "Three of every four private equity purchases are add-ons, so the private equity buyer for a $30 million company is most often a company that a fund already owns. An owner who expects to sell within two to three years can identify the fund-owned companies that are buying in the industry now.",
+       "terms": [
+        [
+         "Add-on",
+         "A company bought by a business that a private equity fund already owns."
+        ],
+        [
+         "Platform",
+         "The first company a fund buys in an industry, which then makes add-on purchases."
+        ],
+        [
+         "Buyout",
+         "PitchBook's term for a private equity purchase of a controlling stake. It counts platforms and add-ons."
+        ],
+        [
+         "GF Data sample",
+         "Deals valued at $10 million to $500 million that GF Data's contributing private equity firms report."
+        ]
+       ],
+       "source": "PitchBook US PE Breakdown: 2025 annual (Jan. 13, 2026) and Q3 2026 (Oct. 5, 2026, as reported by CLA). 2021 to 2023 shares as tabulated from PitchBook by Windsor Drake. 2020 read from PitchBook's chart. 2010 from PitchBook's 3Q 2018 US PE Breakdown. GF Data® shares from GF Data articles in ACG's Middle Market Growth (Jan. 2025 and Oct. 1, 2026).",
+       "next": {
+        "text": "PitchBook 2026 annual report mid-Jan 2027",
+        "date": "2027-01-15",
+        "status": "expected"
+       }
+      },
+      {
+       "type": "ladder",
+       "eyebrow": "Lower middle market · Quarterly",
+       "title": "Platform and Add-On Purchase Multiples",
+       "display": "7.1x",
+       "unitNote": "First half of 2026 · platforms and add-ons alike",
+       "items": [
+        [
+         "Platforms, Q1 2026",
+         7.6
+        ],
+        [
+         "Add-ons, Q1 2026",
+         6.5
+        ],
+        [
+         "Platforms, first half 2026",
+         7.1
+        ],
+        [
+         "Add-ons, first half 2026",
+         7.1
+        ]
+       ],
+       "suffix": "x",
+       "decimals": 1,
+       "facts": [
+        [
+         "Platform premium, Q1 2026",
+         "1.1x"
+        ],
+        [
+         "Add-on premium, Q2 2026",
+         "1.2x"
+        ],
+        [
+         "Deals reported, first half of 2026",
+         "170"
+        ]
+       ],
+       "meaning": "Private equity firms that report to GF Data paid 7.6x EBITDA for platforms and 6.5x for add-ons in the first quarter of 2026, after banks increased lending for new platforms. In the second quarter, add-ons priced 1.2x above platforms. GF Data attributes that swing to more small deals in its sample and strong competition for add-ons. Over the first half, both averaged 7.1x. From 2023 to mid-2025, add-ons priced above platforms in several smaller size ranges, when debt for new platforms was scarce. In the third quarter, GF Data reported a widening premium for businesses valued just above $25 million over the smallest deals.",
+       "owner": "On $5 million of EBITDA, the first-quarter gap of 1.1x equals $5.5 million of price. The higher bid came from platforms in one quarter and from add-on buyers in the next, so owners should ask both kinds of buyer to bid.",
+       "terms": [
+        [
+         "Platform",
+         "The first company a fund buys in an industry, which then makes add-on purchases."
+        ],
+        [
+         "Add-on",
+         "A company bought by a business that a private equity fund already owns."
+        ],
+        [
+         "EBITDA",
+         "Earnings before interest, taxes, depreciation and amortization."
+        ]
+       ],
+       "source": "GF Data®, private-equity-sponsored deals valued at $10 million to $500 million. Q1 2026 split as reported by Corporate Finance Associates (June 2026). Q2 and first-half figures from GF Data's mid-year webinar (Middle Market Growth, Oct. 1, 2026) and Windes. 2023 to 2025 pattern from GF Data (Middle Market Growth, Nov. 11, 2025). Q3 note from GF Data's Q3 2026 release (Dec. 7, 2026).",
+       "next": {
+        "text": "Full-year 2026 split early 2027",
+        "date": null,
+        "status": "expected"
+       }
       }
      ]
     }
@@ -7685,6 +7933,10 @@
   {
    "title": "CPI with homeownership measured the pre-1983 way",
    "body": "Since 1983, the CPI has measured homeowners' costs with owners' equivalent rent, an estimate of what an owned home would rent for. Before that, it used the cost of buying a home with a mortgage. We start with the official CPI, remove owners' equivalent rent at a fixed 26.2% weight (BLS relative importance, December 2025), and add an ownership-cost index at the same weight. That index is the FHFA house price index multiplied by the monthly payment on a new 30-year mortgage at Freddie Mac's month-end rate. We follow the approach of Bolhuis, Cramer, Schulz and Summers (NBER, 2024) in simplified form. The result is not an official statistic."
+  },
+  {
+   "title": "Private equity sources",
+   "body": "PitchBook counts every U.S. private equity buyout it can identify, including add-ons too small to disclose a price. GF Data collects deals valued at $10 million to $500 million from its contributing private equity firms, so its add-on share and multiples describe the lower middle market. Platform and add-on multiples move with the mix of deals in each quarter, so we show first-half averages alongside quarterly figures. Dry powder figures reach the public with a delay of six months or more."
   },
   {
    "title": "Gaps in the data",
