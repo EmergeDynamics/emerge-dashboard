@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Small Business Dashboard | Emerge Dynamics</title>
+<title>Private Company Dashboard | Emerge Dynamics</title>
 <meta name="description" content="Economic, lending, M&amp;A and consumer data for private company owners, with what each figure means for decisions. Updated as new data is released.">
 <link rel="canonical" href="https://emergedynamics.com/dashboard/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Emerge Dynamics">
-<meta property="og:title" content="Small Business Dashboard | Emerge Dynamics">
+<meta property="og:title" content="Private Company Dashboard | Emerge Dynamics">
 <meta property="og:description" content="Economic, lending and M&amp;A data for private company owners: 10-year charts, what normal looks like, and what each number means for your business. Updated weekly.">
 <meta property="og:url" content="https://emergedynamics.com/dashboard/">
 <meta property="og:image" content="https://emergedynamics.com/dashboard/share.png">
@@ -16,7 +16,7 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
-<meta property="og:image:alt" content="Emerge Dynamics Small Business Dashboard: economic, lending and M&amp;A data for private company owners">
+<meta property="og:image:alt" content="Emerge Dynamics Private Company Dashboard: economic, lending and M&amp;A data for private company owners">
 <meta name="twitter:card" content="summary_large_image">
 <style>
   :root{
@@ -228,6 +228,10 @@
   .frow{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
   .frow .field{margin-top:0}
   .opt{font-weight:400;color:var(--muted)}
+  .freq{border:0;padding:0;margin:14px 0 0;min-width:0}
+  .freq legend{font-weight:600;color:var(--navy);font-size:15px;margin-bottom:6px;padding:0}
+  .freq label{display:block;position:relative;padding-left:26px;font-weight:400;color:var(--navy);font-size:15px;margin:0 0 6px;cursor:pointer}
+  .freq input{accent-color:var(--navy);width:16px;height:16px;margin:0;position:absolute;left:0;top:3px}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
   .field input[type=text],.field select{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #cfcac0;border-radius:3px;background:#fff;color:var(--navy)}
   .field input[type=text]:focus,.field select:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
@@ -328,7 +332,7 @@
   <section class="hero">
     <div class="wrap">
       <div>
-        <p class="eyebrow">Small Business Dashboard</p>
+        <p class="eyebrow">Private Company Dashboard</p>
         <h1>Economic, credit and deal data for private company owners</h1>
         <p class="lede">This dashboard collects the economic, lending, M&amp;A and consumer data that affect the cash flow and value of a private company, with a short explanation of what each figure means for an owner.</p>
         <div class="decide"><strong>Use it to make decisions.</strong> These numbers are only useful if they inform a management decision and lead to action: pricing, hiring, inventory, borrowing, capital spending, or the timing of a sale. When you review them, ask what you will do differently as a result.</div>
@@ -378,19 +382,19 @@
       <div class="sub-card">
         <div>
           <p class="eyebrow">Stay current</p>
-          <h2 id="sub-title">Get the weekly update by email.</h2>
-          <p>A short email each week listing what changed on the dashboard and what it means for business owners.</p>
+          <h2 id="sub-title">Get the dashboard by email.</h2>
+          <p>A short email listing what changed and what it means for business owners. Choose how often: every Monday, the first Monday of each month, or only after major releases (Federal Reserve decisions, the monthly jobs report and CPI).</p>
           <p class="fine">We will send a confirmation email first. Your details are used only for these updates and occasional news from Emerge Dynamics, and you can unsubscribe at any time.</p>
         </div>
         <form id="subscribe-form" action="https://crm.zoho.com/crm/WebToLeadForm" method="POST" accept-charset="UTF-8" novalidate>
-          <!-- Zoho CRM webform "Small Business Dashboard Updates" (Leads). Keep these hidden fields unchanged. -->
+          <!-- Zoho CRM webform "Private Company Dashboard Updates" (Leads). Keep these hidden fields unchanged. LEADCF12 = Dashboard Email Frequency picklist. -->
           <input type="hidden" name="xnQsjsdp" value="1b69f652d4c38bd09dd8faad0accf94d20f21af0f79c9b9eeef58fdd621c2d3e">
           <input type="hidden" name="zc_gad" value="">
           <input type="hidden" name="xmIwtLD" value="e427d5f2a7546aadbe93efb2d486b47148178f545f75ebb8e2063e503c65e21ffc01b1639865f8555ab97e51a52cd5fd">
           <input type="hidden" name="actionType" value="TGVhZHM=">
           <input type="hidden" name="returnURL" value="https://emergedynamics.com/dashboard/?subscribed=1#subscribe">
           <input type="hidden" name="LEADCF6" value="Dashboard Subscriber">
-          <input type="hidden" name="LEADCF11" value="Small Business Dashboard sign-up">
+          <input type="hidden" name="LEADCF11" value="Private Company Dashboard sign-up">
           <div class="hp" aria-hidden="true"><input type="text" name="aG9uZXlwb3Q" value="" tabindex="-1" autocomplete="off"></div>
           <div class="frow">
             <div class="field">
@@ -406,6 +410,12 @@
             <label for="sub-email">Email address</label>
             <input type="email" id="sub-email" name="Email" autocomplete="email" maxlength="100" required placeholder="you@company.com">
           </div>
+          <fieldset class="field freq">
+            <legend>How often</legend>
+            <label><input type="radio" name="LEADCF12" value="Weekly" checked> Weekly <span class="opt">(Mondays)</span></label>
+            <label><input type="radio" name="LEADCF12" value="Monthly"> Monthly <span class="opt">(first Monday)</span></label>
+            <label><input type="radio" name="LEADCF12" value="Major releases only"> Major releases only <span class="opt">(Fed decisions, jobs reports, CPI)</span></label>
+          </fieldset>
           <div class="field">
             <label for="sub-rev">Company revenue <span class="opt">(optional)</span></label>
             <select id="sub-rev" name="LEADCF3"><option value="-None-">Select a range</option><option value="Under $3M">Under $3M</option><option value="$3M–$10M">$3M–$10M</option><option value="$10M–$20M">$10M–$20M</option><option value="$20M–$50M">$20M–$50M</option><option value="$50M–$200M">$50M–$200M</option><option value="Over $200M">Over $200M</option><option value="Not shared">Not shared</option></select>
@@ -475,7 +485,7 @@
 <!--
   DASHBOARD DATA
   To update: edit only this JSON block. Series are {start, freq, values} (oldest to newest; null for a period with no published figure). "next" gives the next release (date as YYYY-MM-DD when known).
-  Sign-ups post to the Zoho CRM webform "Small Business Dashboard Updates" (see the subscribe form markup); they are not configured here.
+  Sign-ups post to the Zoho CRM webform "Private Company Dashboard Updates" (see the subscribe form markup); they are not configured here.
 -->
 <script id="dashboard-data" type="application/json">
 {
@@ -6977,7 +6987,7 @@
   /* ---------- subscribe (posts to the Zoho CRM webform) ---------- */
   var form=document.getElementById('subscribe-form'), msg=document.getElementById('sub-msg');
   if(/[?&]subscribed=1/.test(location.search)){
-    msg.textContent='Thank you. Check your inbox for a confirmation email and click Confirm subscription to start receiving the weekly update.';
+    msg.textContent='Thank you. Check your inbox for a confirmation email and click Confirm subscription to start receiving the dashboard emails.';
     var sub=document.getElementById('subscribe'); if(sub) setTimeout(function(){ sub.scrollIntoView({block:'start'}); },60);
   }
   form.addEventListener('submit',function(e){
