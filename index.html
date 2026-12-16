@@ -194,6 +194,8 @@
   .rows li span:first-child{color:var(--ink)}
   .rows li span:last-child{font-family:var(--mono);font-size:12.5px;color:var(--navy);text-align:right;white-space:nowrap}
   .meaning{color:var(--ink);font-size:14.5px;line-height:1.55;margin:16px 0 12px;padding-top:14px;border-top:1px solid var(--divider)}
+  .owner{margin:0 0 14px;padding:10px 12px 11px 14px;border-left:3px solid #b45309;background:#fbf7f0;color:var(--navy);font-size:14.5px;line-height:1.5}
+  .owner-k{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8a4a0c;margin-bottom:4px}
   details.tbl{margin-top:auto;font-size:13px}
   details.tbl summary{cursor:pointer;color:var(--blue);font-size:13px}
   details.tbl table{border-collapse:collapse;width:100%;margin-top:8px;font-family:var(--mono);font-size:12px}
@@ -760,7 +762,8 @@
         "text": "Fed decision Jan 27, 2027",
         "date": "2027-01-27",
         "status": "confirmed"
-       }
+       },
+       "owner": "If the Fed raises rates twice more in 2027, as it projects, interest on a $10 million floating-rate line of credit rises by about $50,000 a year."
       },
       {
        "type": "line",
@@ -927,13 +930,14 @@
         "lo": 1.71,
         "hi": 2.89
        },
-       "meaning": "The 10-year Treasury yield averaged 4.97% in November. It sets the benchmark for long-term borrowing costs and for the return investors require. Higher long-term rates usually lower the multiples buyers will pay for private companies.",
+       "meaning": "The 10-year Treasury yield averaged 4.97% in November. It sets the benchmark for long-term borrowing costs and for the return investors require.",
        "source": "Monthly average. Federal Reserve H.15 via FRED (GS10).",
        "next": {
         "text": "Daily market data",
         "date": null,
         "status": "ongoing"
-       }
+       },
+       "owner": "Buyers set acquisition prices partly from their own borrowing costs, so a 10-year yield near 5% limits the multiple an owner can expect in a sale. Real estate and equipment loans also price off this rate."
       },
       {
        "type": "line",
@@ -1107,7 +1111,8 @@
         "text": "Daily market data",
         "date": null,
         "status": "ongoing"
-       }
+       },
+       "owner": "Treasury rates for 10 years and 2 years now differ by 0.29 points. Owners who expect to carry debt for several years can lock in a longer fixed rate for little extra cost."
       }
      ]
     },
@@ -1277,13 +1282,14 @@
         "at": 2.0,
         "label": "Fed 2% target"
        },
-       "meaning": "Consumer prices rose 3.7% in the year to November, above the Federal Reserve's 2% target. Businesses that have not raised their own prices over the same period have absorbed the difference in their margins.",
+       "meaning": "Consumer prices rose 3.7% in the year to November, above the Federal Reserve's 2% target.",
        "source": "Not seasonally adjusted. U.S. Bureau of Labor Statistics. No October figures for 2025 or 2026 because of the 2025 shutdown.",
        "next": {
         "text": "December CPI Jan 13, 2027",
         "date": "2027-01-13",
         "status": "confirmed"
-       }
+       },
+       "owner": "A $30 million company that held its prices flat over the past year gave up about $1.1 million of purchasing power to 3.7% inflation."
       },
       {
        "type": "line",
@@ -1454,7 +1460,8 @@
         "text": "December CPI Jan 13, 2027",
         "date": "2027-01-13",
         "status": "confirmed"
-       }
+       },
+       "owner": "Core inflation shows the price increases owners face in services, rent and other overhead, and that customers face in their own budgets, without the swings in fuel and food."
       },
       {
        "type": "line",
@@ -1618,13 +1625,14 @@
         "at": 2.0,
         "label": "Fed 2% target"
        },
-       "meaning": "Core PCE prices rose 3.3% in the year to October. The Federal Reserve sets its 2% inflation target on this measure. PCE stands for personal consumption expenditures. The Commerce Department uses it to measure prices for everything households buy, including purchases made on their behalf, such as employer-paid health insurance. PCE covers more spending than the CPI and adjusts as people switch to cheaper products. Core PCE excludes food and energy. It ran about half a point below core CPI in 2015 to 2019 and has run above it through 2026. While core PCE stays above 3%, the Federal Reserve is unlikely to cut rates.",
+       "meaning": "Core PCE prices rose 3.3% in the year to October. The Federal Reserve sets its 2% inflation target on this measure. PCE stands for personal consumption expenditures. The Commerce Department uses it to measure prices for everything households buy, including purchases made on their behalf, such as employer-paid health insurance. PCE covers more spending than the CPI and adjusts as people switch to cheaper products. Core PCE excludes food and energy. It ran about half a point below core CPI in 2015 to 2019 and has run above it through 2026.",
        "source": "U.S. Bureau of Economic Analysis (Commerce Department) via FRED (PCEPILFE).",
        "next": {
         "text": "November data Dec 23, 2026",
         "date": "2026-12-23",
         "status": "confirmed"
-       }
+       },
+       "owner": "The Federal Reserve is unlikely to cut rates while core PCE stays above 3%, so owners should build 2027 budgets on today's borrowing costs."
       },
       {
        "type": "line",
@@ -1944,7 +1952,8 @@
         "text": "With FHFA October home prices, Dec 29, 2026",
         "date": "2026-12-29",
         "status": "expected"
-       }
+       },
+       "owner": "Employees who are buying homes face cost increases closer to 5.6% than to 3.7%. Owners should expect wage requests to run above the official CPI."
       }
      ]
     },
@@ -2115,13 +2124,14 @@
         "lo": -0.9,
         "hi": 2.9
        },
-       "meaning": "Producer prices rose 6.5% in the year to October, led by goods at 10.2% and services at 5.0%. The index tracks the prices producers receive for goods and services. Consumer inflation was 3.7% over the year to November. Companies that cannot raise their own prices lose margin on the difference.",
+       "meaning": "Producer prices rose 6.5% in the year to October, led by goods at 10.2% and services at 5.0%. The index tracks the prices producers receive for goods and services. Consumer inflation was 3.7% over the year to November.",
        "source": "Seasonally adjusted index, 12-month change. U.S. Bureau of Labor Statistics via FRED (PPIFIS).",
        "next": {
         "text": "November PPI Dec 15, 2026",
         "date": "2026-12-15",
         "status": "confirmed"
-       }
+       },
+       "owner": "A $30 million company with a 25% gross margin whose costs rise 6.5% while its prices rise 3.7% gives up about $350,000 of gross profit and 2 points of margin."
       },
       {
        "type": "line",
@@ -2293,13 +2303,14 @@
          "+0.8%"
         ]
        ],
-       "meaning": "Import prices excluding fuel rose 5.9% in the year to September, the fastest increase since 2022, against 0.3% a year earlier. This measure covers what foreign suppliers charge for goods other than fuel, before U.S. tariffs. Companies that import components or finished goods pay more to suppliers and pay tariffs on top.",
+       "meaning": "Import prices excluding fuel rose 5.9% in the year to September, the fastest increase since 2022, against 0.3% a year earlier. This measure covers what foreign suppliers charge for goods other than fuel, before U.S. tariffs.",
        "source": "BLS Import Price Index, all imports excluding fuel, via FRED (IREXFUELS); 12-month change, not seasonally adjusted. BLS import prices exclude tariffs. October 2026 has no 12-month change because October 2025 was not collected.",
        "next": {
         "text": "November data Dec 17, 2026",
         "date": "2026-12-17",
         "status": "confirmed"
-       }
+       },
+       "owner": "A company that imports $5 million of components a year pays about $295,000 more to suppliers at a 5.9% increase, before tariffs."
       },
       {
        "type": "line",
@@ -2628,7 +2639,8 @@
         },
         "color": "#78a9d6",
         "dash": false
-       }
+       },
+       "owner": "A freight or fuel budget set when oil averaged $60 now faces prices about 49% higher. Owners with fuel surcharges in customer contracts should confirm the surcharges reset with the price."
       },
       {
        "type": "line",
@@ -2959,7 +2971,8 @@
         },
         "color": "#78a9d6",
         "dash": false
-       }
+       },
+       "owner": "A company running 20 service vans at 25,000 miles a year and 15 miles per gallon spends about $115,000 a year on fuel. Each 50-cent change in the price moves that cost by about $17,000."
       }
      ]
     },
@@ -3046,7 +3059,8 @@
         "text": "Q4 advance estimate late Jan 2027",
         "date": null,
         "status": "expected"
-       }
+       },
+       "owner": "Strong growth supports sales volumes and keeps borrowing costs high. Owners can use current demand to renew customer contracts and pricing while orders are strong."
       },
       {
        "type": "line",
@@ -3218,7 +3232,8 @@
         "text": "Daily market data",
         "date": null,
         "status": "ongoing"
-       }
+       },
+       "owner": "A 10% rise in the dollar cuts the cost of a supplier invoice priced in a foreign currency by about 9%. It also raises the price foreign buyers pay for U.S. exports."
       },
       {
        "type": "line",
@@ -3393,7 +3408,8 @@
         "text": "December statement Jan 13, 2027",
         "date": "2027-01-13",
         "status": "expected"
-       }
+       },
+       "owner": "Higher long-term rates raise the cost of mortgages on business property, equipment loans and the debt that buyers use for acquisitions."
       }
      ]
     },
@@ -3537,13 +3553,14 @@
         ]
        },
        "current": 7066.17,
-       "meaning": "The S&P 500 closed at 7,066 on December 11, about 8% below its August month-end level. Private equity buyers benchmark private company prices against public market valuations. A lasting decline in stocks would reach the offers owners receive, usually with a lag.",
+       "meaning": "The S&P 500 closed at 7,066 on December 11, about 8% below its August month-end level. Private equity buyers benchmark private company prices against public market valuations.",
        "source": "Month-end close; latest is December 11. S&P Dow Jones Indices via FRED (SP500).",
        "next": {
         "text": "Daily market data",
         "date": null,
         "status": "ongoing"
-       }
+       },
+       "owner": "A sustained fall in stocks usually reaches private company offers within a few quarters. Owners planning a sale in 2027 can watch this index as an early signal."
       },
       {
        "type": "line",
@@ -3688,7 +3705,8 @@
         "text": "Daily market data",
         "date": null,
         "status": "ongoing"
-       }
+       },
+       "owner": "This ratio matters to owners as investors more than as operators. It shows whether stocks or gold has kept more purchasing power for company cash or personal savings."
       },
       {
        "type": "line",
@@ -3833,7 +3851,8 @@
         "text": "Daily market data",
         "date": null,
         "status": "ongoing"
-       }
+       },
+       "owner": "Owners who hold or accept bitcoin can use this ratio to see how much value bitcoin has lost against stocks over the past year."
       }
      ]
     },
@@ -4179,7 +4198,8 @@
          ]
         },
         "color": "#c07a14"
-       }
+       },
+       "owner": "Slower national hiring is an early sign of weaker demand at other employers. Owners can compare their own sales pipeline with it before committing to new hires."
       },
       {
        "type": "revisions",
@@ -4283,13 +4303,14 @@
          "−79K"
         ]
        ],
-       "meaning": "Since January 2024, BLS has revised 21 of 32 first payroll reports down by the third estimate. The downward revisions include all 11 months of 2025 with data. BLS revises each month's estimate twice as more survey responses arrive, then again once a year against tax records. Owners should treat the first report for any month as provisional.",
+       "meaning": "Since January 2024, BLS has revised 21 of 32 first payroll reports down by the third estimate. The downward revisions include all 11 months of 2025 with data. BLS revises each month's estimate twice as more survey responses arrive, then again once a year against tax records.",
        "source": "BLS CES revisions table (total nonfarm, seasonally adjusted, thousands); CES benchmark article (Feb 2026) and preliminary benchmark (Aug 28, 2026).",
        "next": {
         "text": "Jobs report Jan 8, 2027; final benchmark Feb 5, 2027",
         "date": "2027-01-08",
         "status": "confirmed"
-       }
+       },
+       "owner": "An owner who adds staff or inventory on a strong first jobs report may be acting on a number BLS later cuts. The third estimate, two months later, is the more reliable figure."
       },
       {
        "type": "line",
@@ -4472,7 +4493,8 @@
         "text": "Jobs report Jan 8, 2027",
         "date": "2027-01-08",
         "status": "confirmed"
-       }
+       },
+       "owner": "More people in full-time work means more household income for consumer-facing businesses, and fewer candidates for full-time openings."
       },
       {
        "type": "line",
@@ -4645,7 +4667,8 @@
         "text": "Jobs report Jan 8, 2027",
         "date": "2027-01-08",
         "status": "confirmed"
-       }
+       },
+       "owner": "With most prime-age adults already employed, experienced hires usually come from other employers. Owners should budget for higher offers and for keeping their own staff."
       },
       {
        "type": "line",
@@ -4822,7 +4845,8 @@
         "text": "Jobs report Jan 8, 2027",
         "date": "2027-01-08",
         "status": "confirmed"
-       }
+       },
+       "owner": "About 4.5 million part-time workers want more hours. Owners who can offer full-time schedules can recruit from that group."
       }
      ]
     },
@@ -4956,7 +4980,8 @@
         "text": "After Q4 GDP, late Jan 2027",
         "date": null,
         "status": "expected"
-       }
+       },
+       "owner": "At 96, failure pressure is close to normal. A reading above 100 is the cue for owners to tighten credit to weaker customers and check the health of key suppliers."
       }
      ]
     }
@@ -5015,7 +5040,8 @@
         "text": "Q3 figures in advisors’ winter updates; Q4 early 2027",
         "date": null,
         "status": "expected"
-       }
+       },
+       "owner": "At 7.0x, a company with $5 million of EBITDA would be valued at about $35 million, and each half-turn of the multiple is worth $2.5 million."
       },
       {
        "type": "ladder",
@@ -5052,13 +5078,14 @@
        ],
        "suffix": "x",
        "decimals": 1,
-       "meaning": "Multiples rise with company size. Companies worth $100 million to $250 million sold for an average of 10.0x EBITDA in 2025, against 5.5x for companies under $5 million. In our experience, crossing a size threshold is one of the most reliable ways to raise a company's value.",
+       "meaning": "Multiples rise with company size. Companies worth $100 million to $250 million sold for an average of 10.0x EBITDA in 2025, against 5.5x for companies under $5 million.",
        "source": "GF Data®, private-equity-sponsored deals, 2025, as published by Vistage. $10–25M shown at the midpoint of its published range.",
        "next": {
         "text": "Full-year 2026 early 2027",
         "date": null,
         "status": "expected"
-       }
+       },
+       "owner": "Buyers paid 6.3x for companies worth $10 million to $25 million and 7.4x for companies worth $25 million to $50 million. An owner who grows into the larger band gains about one turn of multiple on top of the growth."
       },
       {
        "type": "ladder",
@@ -5119,7 +5146,8 @@
         "text": "Full-year 2026 early 2027",
         "date": null,
         "status": "expected"
-       }
+       },
+       "owner": "Owners in industries selling below their long-run average, such as technology at 6.4x against 8.4x, face a weaker market for a sale today than owners in healthcare services."
       },
       {
        "type": "ladder",
@@ -5139,7 +5167,7 @@
        ],
        "suffix": "x",
        "decimals": 2,
-       "meaning": "Buyers favored larger businesses in the third quarter. Sales above $1 million rose 8% from a year earlier, while smaller sales fell 10%. Businesses under about $5 million usually sell on a multiple of owner cash flow. For a larger company, these prices show what small add-on acquisitions cost.",
+       "meaning": "Buyers favored larger businesses in the third quarter. Sales above $1 million rose 8% from a year earlier, while smaller sales fell 10%. Businesses under about $5 million usually sell on a multiple of owner cash flow.",
        "source": "BizBuySell Insight Report, Q3 2026 (released Oct 20, 2026).",
        "next": {
         "text": "Q4 report mid-Jan 2027",
@@ -5155,7 +5183,8 @@
          "Median sale price",
          "$350,000 (+17%)"
         ]
-       ]
+       ],
+       "owner": "For a $30 million company, these businesses are add-on targets. Buying earnings at 2.3x to 3.7x owner cash flow adds value when the buyer itself would sell at about 7x."
       }
      ]
     },
@@ -5227,7 +5256,8 @@
         "text": "Q4 survey Feb 2027",
         "date": null,
         "status": "expected"
-       }
+       },
+       "owner": "An owner selling a $20 million business should expect buyers to ask for $2 million to $3.6 million of seller financing, and should negotiate its rate, term and security."
       },
       {
        "type": "ladder",
@@ -5255,13 +5285,14 @@
        ],
        "suffix": "%",
        "decimals": 0,
-       "meaning": "Private equity buyers target median returns of 19% to 25%, depending on company size. The return a buyer requires sets the price it can pay. Owners who reduce risks such as customer concentration or owner dependence lower that required return and raise the multiple.",
+       "meaning": "Private equity buyers target median returns of 19% to 25%, depending on company size. The return a buyer requires sets the price it can pay.",
        "source": "Pepperdine Private Capital Markets Report 2026 (survey deployed January 2026).",
        "next": {
         "text": "2027 report mid-2027",
         "date": null,
         "status": "expected"
-       }
+       },
+       "owner": "A buyer that targets a 25% return pays less than one that targets 20%. Owners who reduce customer concentration or owner dependence before a sale lower the return buyers require."
       }
      ]
     }
@@ -5457,13 +5488,14 @@
         "lo": 3.25,
         "hi": 5.5
        },
-       "meaning": "The prime rate rose to 7.25% on December 10, after the Federal Reserve's increase. Most lines of credit and SBA 7(a) loans carry prime plus a margin, and prime moves with the Fed's target rate. Each quarter-point increase adds $25,000 a year in interest on $10 million of borrowing.",
+       "meaning": "The prime rate rose to 7.25% on December 10, after the Federal Reserve's increase. Most lines of credit and SBA 7(a) loans carry prime plus a margin, and prime moves with the Fed's target rate.",
        "source": "Month-end value. Federal Reserve H.15 (FRED PRIME); bank announcements December 9–10, 2026.",
        "next": {
         "text": "Fed decision Jan 27, 2027",
         "date": "2027-01-27",
         "status": "confirmed"
-       }
+       },
+       "owner": "Each quarter-point move in prime changes interest on a $10 million line of credit by about $25,000 a year. Owners with large floating balances can compare that cost with a fixed-rate term loan."
       },
       {
        "type": "line",
@@ -5558,7 +5590,8 @@
         "text": "December survey Jan 12, 2027",
         "date": "2027-01-12",
         "status": "expected"
-       }
+       },
+       "owner": "Owners can test their own loan pricing against this average. A company borrowing $5 million at 1 point above it pays about $50,000 a year more than its peers."
       },
       {
        "type": "line",
@@ -5639,7 +5672,8 @@
         "text": "January survey early Feb 2027",
         "date": null,
         "status": "expected"
-       }
+       },
+       "owner": "With standards close to unchanged, owners who need a new facility or a covenant change should apply now, while bank standards are stable."
       }
      ]
     },
@@ -5680,7 +5714,8 @@
         "text": "2027 report mid-2027",
         "date": null,
         "status": "expected"
-       }
+       },
+       "owner": "A company with $5 million of EBITDA can expect senior bank debt of about $15 million to $17 million at 3.0x to 3.4x."
       },
       {
        "type": "terms",
@@ -5724,7 +5759,8 @@
         "text": "2027 report mid-2027",
         "date": null,
         "status": "expected"
-       }
+       },
+       "owner": "A company with $8 million of receivables can borrow about $7 million against them, plus about $630,000 for each $1 million of high-quality inventory."
       },
       {
        "type": "terms",
@@ -5756,7 +5792,8 @@
         "text": "2027 report mid-2027",
         "date": null,
         "status": "expected"
-       }
+       },
+       "owner": "On $5 million of mezzanine debt, 9% to 15% cash interest costs $450,000 to $750,000 a year. Owners use it to fund a buyout or recapitalization without selling more equity."
       },
       {
        "type": "terms",
@@ -5792,7 +5829,8 @@
         "text": "Pepperdine 2027 mid-2027",
         "date": null,
         "status": "expected"
-       }
+       },
+       "owner": "On $30 million of insured sales, a 0.25% premium costs about $75,000 a year."
       }
      ]
     }
@@ -5998,13 +6036,14 @@
          "1.35 (2015–19: 1.47)"
         ]
        ],
-       "meaning": "U.S. businesses held 1.33 months of inventory for each month of sales in September, below their 2015 to 2019 average of 1.40 and down from 1.42 a year earlier. Wholesalers have cut furthest, to 1.18 months in August from 1.28 a year earlier. Lean distributor stock can lengthen lead times when demand picks up. Companies that buy through distributors should confirm lead times and safety stock before their busy season.",
+       "meaning": "U.S. businesses held 1.33 months of inventory for each month of sales in September, below their 2015 to 2019 average of 1.40 and down from 1.42 a year earlier. Wholesalers have cut furthest, to 1.18 months in August from 1.28 a year earlier.",
        "source": "Census Bureau Manufacturing and Trade Inventories and Sales via FRED (ISRATIO, MNFCTRIRSA, WHLSLRIRSA, RETAILIRSA). Seasonally adjusted.",
        "next": {
         "text": "October data mid-Dec 2026",
         "date": "2026-12-16",
         "status": "expected"
-       }
+       },
+       "owner": "Wholesalers hold about 8% less stock per month of sales than a year ago. A manufacturer that buys through distributors should confirm lead times and safety stock before its busy season."
       },
       {
        "type": "line",
@@ -6154,13 +6193,14 @@
          "$137,000"
         ]
        ],
-       "meaning": "U.S. manufacturers took 45.6 days to collect receivables in the third quarter, against 41.4 days on average in 2015 to 2019. They took 37.6 days to pay their own suppliers. Large public companies lengthened their payables by 2.9 days in 2025, which stretches collection times for the companies that supply them. Each day of collection time on $50 million of sales ties up about $137,000 of cash.",
+       "meaning": "U.S. manufacturers took 45.6 days to collect receivables in the third quarter, against 41.4 days on average in 2015 to 2019. They took 37.6 days to pay their own suppliers. Large public companies lengthened their payables by 2.9 days in 2025, which stretches collection times for the companies that supply them.",
        "source": "Emerge Dynamics calculation from the Census Bureau Quarterly Financial Report via FRED (QFRD213MFGUSNO, QFR214MFGUSNO, QFR306MFGUSNO, QFR101MFGUSNO); The Hackett Group 2026 Working Capital Survey. Days are measured against quarterly sales; see the methods notes.",
        "next": {
         "text": "Q4 2026 report Mar 2027",
         "date": null,
         "status": "expected"
-       }
+       },
+       "owner": "For a $30 million supplier, large customers that pay about three days slower tie up about $250,000 more in receivables."
       },
       {
        "type": "ladder",
@@ -6199,13 +6239,14 @@
        "refLabel": "2015–19 average",
        "barLabel": "Q3 2026",
        "neutral": true,
-       "meaning": "Collection times exceed their 2015 to 2019 averages in all four industries. Durable-goods wholesalers take longest, at 49.1 days, 5 days more than their 2015 to 2019 average. Nondurable wholesalers, which include food and fuel distributors, collect in 28.1 days. Owners can compare their own DSO with their industry's figure to size the cash a faster collection process would release.",
+       "meaning": "Collection times exceed their 2015 to 2019 averages in all four industries. Durable-goods wholesalers take longest, at 49.1 days, 5 days more than their 2015 to 2019 average. Nondurable wholesalers, which include food and fuel distributors, collect in 28.1 days.",
        "source": "Emerge Dynamics calculation from the Census Bureau Quarterly Financial Report via FRED (QFRD213 and QFR101 series for DUR, NDU, 421 and 422). Wholesale covers corporations with assets of $50 million or more.",
        "next": {
         "text": "Q4 2026 report Mar 2027",
         "date": null,
         "status": "expected"
-       }
+       },
+       "owner": "An owner whose DSO runs 5 days above the industry figure on $30 million of sales can release about $410,000 of cash by collecting at the industry pace."
       }
      ]
     },
@@ -6314,13 +6355,14 @@
          "−2%"
         ]
        ],
-       "meaning": "A net 34% of small business owners plan to raise prices in the next three months, down from 37% in October, the highest since July 2022. A net 30% raised prices in November, against a long-run average of 14%. When this many competitors and suppliers are raising prices, owners have more room to pass through their own cost increases. Few owners plan to add inventory.",
+       "meaning": "A net 34% of small business owners plan to raise prices in the next three months, down from 37% in October, the highest since July 2022. A net 30% raised prices in November, against a long-run average of 14%. Few owners plan to add inventory.",
        "source": "NFIB Small Business Economic Trends, November 2026. Seasonally adjusted. NFIB-published history shown from 2021.",
        "next": {
         "text": "December survey Jan 12, 2027",
         "date": "2027-01-12",
         "status": "expected"
-       }
+       },
+       "owner": "A 3% price increase keeps an owner in line with competitors who are raising prices. On $30 million of sales, 3% adds $900,000 of revenue at the same volume."
       },
       {
        "type": "fact",
@@ -6342,13 +6384,14 @@
          "Q2 2025"
         ]
        ],
-       "meaning": "The Conference Board's measure of CEO confidence fell to 46 in the fourth quarter from 52 in the third, its lowest reading since the second quarter of 2025. A reading below 50 means more chief executives answered negatively than positively, and 41% expect conditions to worsen over the next six months. Large-company CEOs set the capital and hiring budgets that reach their suppliers.",
+       "meaning": "The Conference Board's measure of CEO confidence fell to 46 in the fourth quarter from 52 in the third, its lowest reading since the second quarter of 2025. A reading below 50 means more chief executives answered negatively than positively, and 41% expect conditions to worsen over the next six months.",
        "source": "The Conference Board Measure of CEO Confidence, in collaboration with The Business Council, Q4 2026 (131 CEOs surveyed Sept. 21 to Oct. 5). Headline figures only; history requires a license.",
        "next": {
         "text": "Q1 2027 survey mid-Jan 2027",
         "date": null,
         "status": "expected"
-       }
+       },
+       "owner": "Suppliers to large companies should expect slower approvals for capital projects and new contracts while CEO confidence stays below 50."
       }
      ]
     }
@@ -6543,7 +6586,7 @@
         "lo": 90,
         "hi": 98.8
        },
-       "meaning": "Consumer sentiment rose for a second month, to 55.7 in December, and has stayed below 60 since August 2025. Spending has held up regardless. Retail and restaurant sales grew 6.8% over the year to October, ahead of 3.7% inflation. The Conference Board's index, which weighs jobs more heavily, rose to 103.3 in November, and its expectations reading returned above 80, the level the Board links to recession risk. Household sentiment has been a poor guide to household spending.",
+       "meaning": "Consumer sentiment rose for a second month, to 55.7 in December, and has stayed below 60 since August 2025. Spending has held up regardless. Retail and restaurant sales grew 6.8% over the year to October, ahead of 3.7% inflation. The Conference Board's index, which weighs jobs more heavily, rose to 103.3 in November, and its expectations reading returned above 80, the level the Board links to recession risk.",
        "source": "University of Michigan Surveys of Consumers (FRED UMCSENT; November final and December preliminary from the survey release). The Conference Board Consumer Confidence Survey, November 2026 (headline figures only).",
        "next": {
         "text": "Final December Dec 18, 2026",
@@ -6559,7 +6602,8 @@
          "Conference Board Expectations Index, November",
          "83.6 (below 80 signals recession)"
         ]
-       ]
+       ],
+       "owner": "Owners of consumer-facing businesses should plan on actual sales data more than on sentiment headlines. Households have kept spending through 17 months of low sentiment."
       },
       {
        "type": "line",
@@ -6631,13 +6675,14 @@
         "lo": 2.15,
         "hi": 2.59
        },
-       "meaning": "The credit card delinquency rate eased to 2.83% in the third quarter. It measures the share of card balances 30 or more days past due at commercial banks. The rate has fallen since mid-2024 but has not returned to pre-2020 levels. Businesses that extend credit to consumers should plan for more late payments than they saw before 2020.",
+       "meaning": "The credit card delinquency rate eased to 2.83% in the third quarter. It measures the share of card balances 30 or more days past due at commercial banks. The rate has fallen since mid-2024 but has not returned to pre-2020 levels.",
        "source": "Federal Reserve, delinquency rates at commercial banks, via FRED (DRCCLACBS).",
        "next": {
         "text": "Q4 data late Feb 2027",
         "date": null,
         "status": "expected"
-       }
+       },
+       "owner": "Businesses that extend credit to consumers should plan for more late payments than before 2020 and review approval standards for new accounts."
       }
      ]
     },
@@ -6816,7 +6861,8 @@
         "text": "Weekly, Thursdays · next Dec 17",
         "date": "2026-12-17",
         "status": "confirmed"
-       }
+       },
+       "owner": "Owners whose sales follow home purchases should plan on current volumes while mortgage rates stay above 7%."
       },
       {
        "type": "line",
@@ -6985,7 +7031,8 @@
         "text": "December data early Jan 2027",
         "date": null,
         "status": "expected"
-       }
+       },
+       "owner": "Owners in home services can track listings in their region to anticipate moves, remodels and repairs."
       },
       {
        "type": "ladder",
@@ -7041,13 +7088,14 @@
          "$402,500 (−3.0%)"
         ]
        ],
-       "meaning": "The West has 14.1% and the South 9.8% more homes for sale than in 2017 to 2019, and list prices there are lower than a year ago. The Northeast (−38.2%) and Midwest (−24.0%) remain below 2017 to 2019 levels, even though their listings grew fastest this year. For businesses whose revenue tracks housing activity, the regional figures matter more than the national total.",
+       "meaning": "The West has 14.1% and the South 9.8% more homes for sale than in 2017 to 2019, and list prices there are lower than a year ago. The Northeast (−38.2%) and Midwest (−24.0%) remain below 2017 to 2019 levels, even though their listings grew fastest this year.",
        "source": "Realtor.com Monthly Housing Trends Report, November 2026 (December 7, 2026).",
        "next": {
         "text": "December report early Jan 2027",
         "date": null,
         "status": "expected"
-       }
+       },
+       "owner": "A home-services company in the South or West competes in markets with ample listings and falling list prices. One in the Northeast or Midwest works where supply remains 24% to 38% below normal."
       }
      ]
     },
@@ -7126,7 +7174,8 @@
          "Small business card sales, November (Fiserv)",
          "+1.6%; transactions −1.7%; average ticket +3.3%"
         ]
-       ]
+       ],
+       "owner": "Owners in the categories growing slower than inflation are selling fewer units than a year ago even where revenue is up. Tracking unit volumes alongside dollars shows the difference."
       }
      ]
     },
@@ -7299,13 +7348,14 @@
         "lo": 233827,
         "hi": 295850
        },
-       "meaning": "Applications for new employer identification numbers reached about 514,000 in November, nearly double the 2015 to 2019 monthly average. The count is an early indicator of business formation. Many applications never become operating businesses. Owners in industries that are easy to enter should still expect more new competitors.",
+       "meaning": "Applications for new employer identification numbers reached about 514,000 in November, nearly double the 2015 to 2019 monthly average. The count is an early indicator of business formation. Many applications never become operating businesses.",
        "source": "U.S. Census Bureau, Business Formation Statistics, via FRED (BABATOTALSAUS).",
        "next": {
         "text": "December data mid-Jan 2027",
         "date": null,
         "status": "expected"
-       }
+       },
+       "owner": "Owners in industries that are easy to enter should expect new competitors on price. Longer customer contracts reduce that exposure."
       },
       {
        "type": "fact",
@@ -7337,7 +7387,8 @@
         "text": "December data early Jan 2027",
         "date": null,
         "status": "expected"
-       }
+       },
+       "owner": "More small business reorganizations mean more customers and suppliers renegotiating their debts. Owners should check the payment history of small-business customers before extending credit."
       }
      ]
     }
@@ -7368,6 +7419,10 @@
   {
    "title": "Gaps in the data",
    "body": "The 2025 federal shutdown stopped most October 2025 data collection. As a result, some October figures are missing, and October 2026 year-over-year changes are not available. The charts show these gaps as dashed segments. The M&A and lending figures are public headline numbers from the sources named on each card. They come from surveys, and the sources can disagree."
+  },
+  {
+   "title": "Owner examples",
+   "body": "Each card ends with an example of what the figure means for a private company with $10 million to $100 million of revenue. The examples use round numbers, such as a $30 million company or a $10 million line of credit, and simple arithmetic on the figure shown. They are Emerge Dynamics illustrations, not forecasts, and each owner should run the numbers for their own company."
   }
  ]
 }
@@ -7641,6 +7696,7 @@
     else if(m.type==='stack'){ c.appendChild(stackViz(m)); }
     else if(m.type==='terms' || m.type==='fact'){ c.appendChild(rowsList(m.rows||m.facts)); }
     c.appendChild(el('p','meaning',esc(m.meaning)));
+    if(m.owner) c.appendChild(el('p','owner','<span class="owner-k">Why it matters to an owner</span>'+esc(m.owner)));
     if(tbl){ c.appendChild(tbl); }
     else if(m.type==='stack'){
       var srows=m.rows.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+r[1].join(' / ')+'</td></tr>';}).join('');
