@@ -229,13 +229,14 @@
   .frow{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
   .frow .field{margin-top:0}
   .opt{font-weight:400;color:var(--muted)}
+  .field textarea{resize:vertical;min-height:84px;line-height:1.45}
   .freq{border:0;padding:0;margin:14px 0 0;min-width:0}
   .freq legend{font-weight:600;color:var(--navy);font-size:15px;margin-bottom:6px;padding:0}
   .freq label{display:block;position:relative;padding-left:26px;font-weight:400;color:var(--navy);font-size:15px;margin:0 0 6px;cursor:pointer}
   .freq input{accent-color:var(--navy);width:16px;height:16px;margin:0;position:absolute;left:0;top:3px}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-  .field input[type=text],.field select{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #cfcac0;border-radius:3px;background:#fff;color:var(--navy)}
-  .field input[type=text]:focus,.field select:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+  .field input[type=text],.field select,.field textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #cfcac0;border-radius:3px;background:#fff;color:var(--navy)}
+  .field input[type=text]:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
   @media (max-width:560px){.frow{grid-template-columns:1fr;gap:14px 0}}
   .field input[type=email]{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1px solid #cfcac0;border-radius:3px;background:#fff;color:var(--navy)}
   .field input[type=email]:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
@@ -388,7 +389,7 @@
           <p class="fine">We will send a confirmation email first. Your details are used only for these updates and occasional news from Emerge Dynamics, and you can unsubscribe at any time.</p>
         </div>
         <form id="subscribe-form" action="https://crm.zoho.com/crm/WebToLeadForm" method="POST" accept-charset="UTF-8" novalidate>
-          <!-- Zoho CRM webform "Private Company Dashboard Updates" (Leads). Keep these hidden fields unchanged. LEADCF12 = Dashboard Email Frequency picklist. -->
+          <!-- Zoho CRM webform "Private Company Dashboard Updates" (Leads). Keep these hidden fields unchanged. LEADCF12 = Dashboard Email Frequency picklist; LEADCF13 = Dashboard Suggestions. -->
           <input type="hidden" name="xnQsjsdp" value="1b69f652d4c38bd09dd8faad0accf94d20f21af0f79c9b9eeef58fdd621c2d3e">
           <input type="hidden" name="zc_gad" value="">
           <input type="hidden" name="xmIwtLD" value="e427d5f2a7546aadbe93efb2d486b47148178f545f75ebb8e2063e503c65e21ffc01b1639865f8555ab97e51a52cd5fd">
@@ -420,6 +421,10 @@
           <div class="field">
             <label for="sub-rev">Company revenue <span class="opt">(optional)</span></label>
             <select id="sub-rev" name="LEADCF3"><option value="-None-">Select a range</option><option value="Under $3M">Under $3M</option><option value="$3M–$10M">$3M–$10M</option><option value="$10M–$20M">$10M–$20M</option><option value="$20M–$50M">$20M–$50M</option><option value="$50M–$200M">$50M–$200M</option><option value="Over $200M">Over $200M</option><option value="Not shared">Not shared</option></select>
+          </div>
+          <div class="field">
+            <label for="sub-ideas">What else would you like to see on the dashboard? <span class="opt">(optional)</span></label>
+            <textarea id="sub-ideas" name="LEADCF13" rows="3" maxlength="2000" placeholder="A metric, an industry, a region or a question you track"></textarea>
           </div>
           <div class="sub-actions">
             <button class="btn" type="submit">Subscribe</button>
