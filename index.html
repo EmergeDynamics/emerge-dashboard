@@ -195,6 +195,14 @@
   .rows li span:last-child{font-family:var(--mono);font-size:12.5px;color:var(--navy);text-align:right;white-space:nowrap}
   .meaning{color:var(--ink);font-size:14.5px;line-height:1.55;margin:16px 0 12px;padding-top:14px;border-top:1px solid var(--divider)}
   .owner{margin:0 0 14px;padding:10px 12px 11px 14px;border-left:3px solid #b45309;background:#fbf7f0;color:var(--navy);font-size:14.5px;line-height:1.5}
+  .terms{margin:6px 0 0;padding:10px 0 0;border-top:1px dashed var(--divider);font-size:12.5px;line-height:1.45;color:var(--muted)}
+  .terms .terms-k{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--taupe);margin-bottom:4px}
+  .terms div{margin:0 0 4px}
+  .terms dt{display:inline;font-weight:600;color:var(--navy)}
+  .terms dt::after{content:': '}
+  .terms dt.terms-k{display:block;font-weight:400}
+  .terms dt.terms-k::after{content:''}
+  .terms dd{display:inline;margin:0}
   .owner-k{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8a4a0c;margin-bottom:4px}
   details.tbl{margin-top:auto;font-size:13px}
   details.tbl summary{cursor:pointer;color:var(--blue);font-size:13px}
@@ -514,11 +522,11 @@
   },
   {
    "head": "Buyers paid an average of 7.0x EBITDA, within the 6.9x to 7.5x range of the past five quarters.",
-   "body": "Larger companies sold for more, at an average of 10.0x for companies valued at $100 million to $250 million in 2025. Main Street closed sales fell 7% from a year earlier, while the median sale price rose 17%."
+   "body": "Larger companies sold for more, at an average of 10.0x for companies valued at $100 million to $250 million in 2025. Sales of businesses priced under about $5 million fell 7% from a year earlier, while the median sale price rose 17%. EBITDA is earnings before interest, taxes, depreciation and amortization."
   },
   {
    "head": "Our failure pressure index reads 96, 4 points below its long-run average of 100.",
-   "body": "Readings above 100 mean more pressure than average. The index reached 139 in the 2008 to 2009 recession. Small business reorganizations under Subchapter V rose 59% from a year earlier."
+   "body": "Readings above 100 mean more pressure than average. The index reached 139 in the 2008 to 2009 recession. Small business reorganizations under Subchapter V, a faster bankruptcy process for small companies, rose 59% from a year earlier."
   }
  ],
  "headline": [
@@ -546,7 +554,7 @@
   {
    "label": "U-6 unemployment",
    "value": "7.5%",
-   "sub": "November; 2015–19 avg 8.7%",
+   "sub": "November · 2015–19 avg 8.7%",
    "section": "economy",
    "target": "U-6 Unemployment Rate (includes involuntary part-time)"
   },
@@ -560,7 +568,7 @@
   {
    "label": "Consumer sentiment",
    "value": "55.7",
-   "sub": "December; 2015–19 avg 95.2",
+   "sub": "December · 2015–19 avg 95.2",
    "section": "consumer",
    "target": "Consumer Sentiment (University of Michigan)"
   }
@@ -763,7 +771,13 @@
         "date": "2027-01-27",
         "status": "confirmed"
        },
-       "owner": "If the Fed raises rates twice more in 2027, as it projects, interest on a $10 million floating-rate line of credit rises by about $50,000 a year."
+       "owner": "If the Fed raises rates twice more in 2027, as it projects, interest on a $10 million floating-rate line of credit rises by about $50,000 a year.",
+       "terms": [
+        [
+         "SOFR",
+         "Secured Overnight Financing Rate, the benchmark that most new floating-rate loans use."
+        ]
+       ]
       },
       {
        "type": "line",
@@ -937,7 +951,13 @@
         "date": null,
         "status": "ongoing"
        },
-       "owner": "Buyers set acquisition prices partly from their own borrowing costs, so a 10-year yield near 5% limits the multiple an owner can expect in a sale. Real estate and equipment loans also price off this rate."
+       "owner": "Buyers set acquisition prices partly from their own borrowing costs, so a 10-year yield near 5% limits the multiple an owner can expect in a sale. Banks also price real estate and equipment loans from this rate.",
+       "terms": [
+        [
+         "Multiple",
+         "A company’s price divided by its annual EBITDA (earnings before interest, taxes, depreciation and amortization)."
+        ]
+       ]
       },
       {
        "type": "line",
@@ -1112,7 +1132,7 @@
         "date": null,
         "status": "ongoing"
        },
-       "owner": "Treasury rates for 10 years and 2 years now differ by 0.29 points. Owners who expect to carry debt for several years can lock in a longer fixed rate for little extra cost."
+       "owner": "Treasury rates for 10 years and 2 years now differ by 0.29 points. Owners who expect to keep debt outstanding for several years can fix the rate for a longer term at little extra cost."
       }
      ]
     },
@@ -2131,7 +2151,13 @@
         "date": "2026-12-15",
         "status": "confirmed"
        },
-       "owner": "A $30 million company with a 25% gross margin whose costs rise 6.5% while its prices rise 3.7% gives up about $350,000 of gross profit and 2 points of margin."
+       "owner": "A $30 million company with a 25% gross margin whose costs rise 6.5% while its prices rise 3.7% gives up about $350,000 of gross profit and 2 points of margin.",
+       "terms": [
+        [
+         "Final demand",
+         "Goods, services and construction sold to end users: consumers, businesses buying equipment, government and export buyers."
+        ]
+       ]
       },
       {
        "type": "line",
@@ -2304,7 +2330,7 @@
         ]
        ],
        "meaning": "Import prices excluding fuel rose 5.9% in the year to September, the fastest increase since 2022, against 0.3% a year earlier. This measure covers what foreign suppliers charge for goods other than fuel, before U.S. tariffs.",
-       "source": "BLS Import Price Index, all imports excluding fuel, via FRED (IREXFUELS); 12-month change, not seasonally adjusted. BLS import prices exclude tariffs. October 2026 has no 12-month change because October 2025 was not collected.",
+       "source": "BLS Import Price Index, all imports excluding fuel, via FRED (IREXFUELS). 12-month change, not seasonally adjusted. BLS import prices exclude tariffs. October 2026 has no 12-month change because October 2025 was not collected.",
        "next": {
         "text": "November data Dec 17, 2026",
         "date": "2026-12-17",
@@ -2640,7 +2666,13 @@
         "color": "#78a9d6",
         "dash": false
        },
-       "owner": "A freight or fuel budget set when oil averaged $60 now faces prices about 49% higher. Owners with fuel surcharges in customer contracts should confirm the surcharges reset with the price."
+       "owner": "A freight or fuel budget set when oil averaged $60 now faces prices about 49% higher. Owners with fuel surcharges in customer contracts should confirm the surcharges reset with the price.",
+       "terms": [
+        [
+         "WTI",
+         "West Texas Intermediate, the U.S. benchmark grade of crude oil."
+        ]
+       ]
       },
       {
        "type": "line",
@@ -3060,7 +3092,13 @@
         "date": null,
         "status": "expected"
        },
-       "owner": "Strong growth supports sales volumes and keeps borrowing costs high. Owners can use current demand to renew customer contracts and pricing while orders are strong."
+       "owner": "Strong growth supports sales volumes and keeps borrowing costs high. Owners can use current demand to renew customer contracts and pricing while orders are strong.",
+       "terms": [
+        [
+         "Annual rate",
+         "The quarter’s growth restated as if it continued for a full year."
+        ]
+       ]
       },
       {
        "type": "line",
@@ -3233,7 +3271,13 @@
         "date": null,
         "status": "ongoing"
        },
-       "owner": "A 10% rise in the dollar cuts the cost of a supplier invoice priced in a foreign currency by about 9%. It also raises the price foreign buyers pay for U.S. exports."
+       "owner": "A 10% rise in the dollar cuts the cost of a supplier invoice priced in a foreign currency by about 9%. It also raises the price foreign buyers pay for U.S. exports.",
+       "terms": [
+        [
+         "Trade-weighted",
+         "Each currency counts in proportion to its share of U.S. trade."
+        ]
+       ]
       },
       {
        "type": "line",
@@ -3402,14 +3446,20 @@
         "lo": 0.448,
         "hi": 0.948
        },
-       "meaning": "The federal deficit totaled $2.12 trillion over the 12 months to November. The government ran a $1.99 trillion deficit in fiscal 2026. The first two months of fiscal 2027 show a $587 billion deficit, against $458 billion in the same period a year earlier. Federal borrowing on this scale competes with businesses and households for the same pool of savings.",
-       "source": "U.S. Treasury Monthly Treasury Statement via FRED (MTSDS133FMS); rolling sums by Emerge.",
+       "meaning": "The federal deficit totaled $2.12 trillion over the 12 months to November. The government ran a $1.99 trillion deficit in fiscal 2026. The first two months of fiscal 2027 show a $587 billion deficit, against $458 billion in the same period a year earlier. Federal borrowing on this scale competes with businesses and households for the same savings.",
+       "source": "U.S. Treasury Monthly Treasury Statement via FRED (MTSDS133FMS). Rolling sums by Emerge.",
        "next": {
         "text": "December statement Jan 13, 2027",
         "date": "2027-01-13",
         "status": "expected"
        },
-       "owner": "Higher long-term rates raise the cost of mortgages on business property, equipment loans and the debt that buyers use for acquisitions."
+       "owner": "Higher long-term rates raise the cost of mortgages on business property, equipment loans and the debt that buyers use for acquisitions.",
+       "terms": [
+        [
+         "Fiscal year",
+         "The federal fiscal year runs from October through September. Fiscal 2026 ended September 30, 2026."
+        ]
+       ]
       }
      ]
     },
@@ -3554,13 +3604,13 @@
        },
        "current": 7066.17,
        "meaning": "The S&P 500 closed at 7,066 on December 11, about 8% below its August month-end level. Private equity buyers benchmark private company prices against public market valuations.",
-       "source": "Month-end close; latest is December 11. S&P Dow Jones Indices via FRED (SP500).",
+       "source": "Month-end close. Latest is December 11. S&P Dow Jones Indices via FRED (SP500).",
        "next": {
         "text": "Daily market data",
         "date": null,
         "status": "ongoing"
        },
-       "owner": "A sustained fall in stocks usually reaches private company offers within a few quarters. Owners planning a sale in 2027 can watch this index as an early signal."
+       "owner": "Buyers usually lower their offers for private companies within a few quarters of a sustained fall in stocks. Owners planning a sale in 2027 can watch this index as an early signal."
       },
       {
        "type": "line",
@@ -3700,13 +3750,13 @@
        },
        "current": 1.859,
        "meaning": "One unit of the S&P 500 buys 1.86 ounces of gold. The ratio has risen since early 2026 because gold has fallen faster than stocks.",
-       "source": "S&P 500 (FRED) divided by COMEX front-month gold, month-end; latest December 11.",
+       "source": "S&P 500 (FRED) divided by COMEX front-month gold, month-end. Latest December 11.",
        "next": {
         "text": "Daily market data",
         "date": null,
         "status": "ongoing"
        },
-       "owner": "This ratio matters to owners as investors more than as operators. It shows whether stocks or gold has kept more purchasing power for company cash or personal savings."
+       "owner": "This ratio matters to owners in their role as investors. It shows whether stocks or gold has kept more purchasing power for company cash or personal savings."
       },
       {
        "type": "line",
@@ -3846,13 +3896,19 @@
        },
        "current": 0.1481,
        "meaning": "Measured in bitcoin, the index is worth 0.148 BTC. Over the past year, the index has come to buy almost twice as much bitcoin, because bitcoin has fallen further than stocks.",
-       "source": "S&P 500 (FRED) divided by Coinbase bitcoin price (FRED CBBTCUSD), month-end; latest December 11–12.",
+       "source": "S&P 500 (FRED) divided by Coinbase bitcoin price (FRED CBBTCUSD), month-end. Latest December 11–12.",
        "next": {
         "text": "Daily market data",
         "date": null,
         "status": "ongoing"
        },
-       "owner": "Owners who hold or accept bitcoin can use this ratio to see how much value bitcoin has lost against stocks over the past year."
+       "owner": "Owners who hold or accept bitcoin can use this ratio to see how much value bitcoin has lost against stocks over the past year.",
+       "terms": [
+        [
+         "BTC",
+         "Bitcoin."
+        ]
+       ]
       }
      ]
     },
@@ -4041,7 +4097,7 @@
         ]
        ],
        "meaning": "Private employers added 6,000 jobs in November, a preliminary figure. Over the past year they added about 67,000 jobs a month, against about 178,000 a month in 2015 to 2019. ADP, which counts the payrolls it processes, reported 76,000 private jobs in November. Over the past 12 months, the two sources differ by only 4,000 jobs. The chart excludes government jobs. BLS will revise the two most recent months.",
-       "source": "BLS Current Employment Statistics via FRED (USPRIV). 2020 bars are cut off at ±600K. ADP National Employment Report via FRED (ADPMNUSNERSA); © ADP, used with citation.",
+       "source": "BLS Current Employment Statistics via FRED (USPRIV). 2020 bars are cut off at ±600K. ADP National Employment Report via FRED (ADPMNUSNERSA). © ADP, used with citation.",
        "next": {
         "text": "Jobs report Jan 8, 2027",
         "date": "2027-01-08",
@@ -4199,7 +4255,17 @@
         },
         "color": "#c07a14"
        },
-       "owner": "Slower national hiring is an early sign of weaker demand at other employers. Owners can compare their own sales pipeline with it before committing to new hires."
+       "owner": "Slower national hiring is an early sign of weaker demand at other employers. Owners can compare their own sales pipeline with it before committing to new hires.",
+       "terms": [
+        [
+         "BLS",
+         "Bureau of Labor Statistics, the federal agency that publishes the jobs report."
+        ],
+        [
+         "ADP",
+         "Automatic Data Processing, a payroll processor that publishes its own monthly jobs estimate."
+        ]
+       ]
       },
       {
        "type": "revisions",
@@ -4304,13 +4370,27 @@
         ]
        ],
        "meaning": "Since January 2024, BLS has revised 21 of 32 first payroll reports down by the third estimate. The downward revisions include all 11 months of 2025 with data. BLS revises each month's estimate twice as more survey responses arrive, then again once a year against tax records.",
-       "source": "BLS CES revisions table (total nonfarm, seasonally adjusted, thousands); CES benchmark article (Feb 2026) and preliminary benchmark (Aug 28, 2026).",
+       "source": "BLS CES revisions table (total nonfarm, seasonally adjusted, thousands). CES benchmark article (Feb 2026) and preliminary benchmark (Aug 28, 2026).",
        "next": {
-        "text": "Jobs report Jan 8, 2027; final benchmark Feb 5, 2027",
+        "text": "Jobs report Jan 8, 2027 · final benchmark Feb 5, 2027",
         "date": "2027-01-08",
         "status": "confirmed"
        },
-       "owner": "An owner who adds staff or inventory on a strong first jobs report may be acting on a number BLS later cuts. The third estimate, two months later, is the more reliable figure."
+       "owner": "An owner who adds staff or inventory on a strong first jobs report may be acting on a number BLS later cuts. The third estimate, two months later, is the more reliable figure.",
+       "terms": [
+        [
+         "BLS",
+         "Bureau of Labor Statistics, the federal agency that publishes the jobs report."
+        ],
+        [
+         "Third estimate",
+         "The payroll figure for a month after BLS has revised it twice, two months after the first report."
+        ],
+        [
+         "Annual benchmark",
+         "The yearly correction of payroll levels to state unemployment-insurance tax records."
+        ]
+       ]
       },
       {
        "type": "line",
@@ -4488,7 +4568,7 @@
         ]
        ],
        "meaning": "The share of adults working full time rose 0.4 points over the past year, to 49.3%. Full-time employment grew by 1.7 million and the adult population by 1.2 million. The rate remains below the 50.3% it reached in November 2023. Retirements pull this ratio down over time, so readers should compare it with the prime-age rate.",
-       "source": "Emerge calculation from the BLS household survey via FRED (LNS12500000 divided by CNP16OV). Population estimates are reset each January, which shifts levels; the ratio is much less affected. Not revised monthly.",
+       "source": "Emerge calculation from the BLS household survey via FRED (LNS12500000 divided by CNP16OV). Population estimates are reset each January, which shifts levels. The ratio is much less affected. Not revised monthly.",
        "next": {
         "text": "Jobs report Jan 8, 2027",
         "date": "2027-01-08",
@@ -4675,7 +4755,7 @@
        "eyebrow": "Labor slack · Monthly",
        "title": "U-6 Unemployment Rate (includes involuntary part-time)",
        "display": "7.5%",
-       "unitNote": "November; headline rate 4.0%",
+       "unitNote": "November · headline rate 4.0%",
        "decimals": 1,
        "suffix": "%",
        "deltaUnit": " pts",
@@ -4858,7 +4938,7 @@
        "eyebrow": "Emerge index · Quarterly",
        "title": "Business Failure Pressure Index",
        "display": "96",
-       "unitNote": "Q4 2026; 100 = 2005–2026 average",
+       "unitNote": "Q4 2026 · 100 = 2005–2026 average",
        "decimals": 0,
        "deltaUnit": " pts",
        "upIsGood": false,
@@ -4981,7 +5061,7 @@
         "date": null,
         "status": "expected"
        },
-       "owner": "At 96, failure pressure is close to normal. A reading above 100 is the cue for owners to tighten credit to weaker customers and check the health of key suppliers."
+       "owner": "At 96, failure pressure is close to normal. Above 100, owners should tighten credit to weaker customers and check the health of key suppliers."
       }
      ]
     }
@@ -5035,13 +5115,31 @@
        },
        "shortHistory": true,
        "meaning": "Private equity buyers paid an average of 7.0x adjusted EBITDA in the second quarter for companies valued at $10 million to $500 million. The multiple has stayed between 6.9x and 7.5x for five quarters. GF Data reports that third-quarter pricing rose, mainly because of the mix of deals that closed.",
-       "source": "GF Data® as reported by Mercer Capital (Fall 2026); trailing 12 months 7.2x. Longer history requires licensed data.",
+       "source": "GF Data® as reported by Mercer Capital (Fall 2026). Trailing 12 months 7.2x. Longer history requires licensed data.",
        "next": {
-        "text": "Q3 figures in advisors’ winter updates; Q4 early 2027",
+        "text": "Q3 figures in advisors’ winter updates · Q4 early 2027",
         "date": null,
         "status": "expected"
        },
-       "owner": "At 7.0x, a company with $5 million of EBITDA would be valued at about $35 million, and each half-turn of the multiple is worth $2.5 million."
+       "owner": "At 7.0x, a company with $5 million of EBITDA would be valued at about $35 million, and each 0.5x change in the multiple is worth $2.5 million.",
+       "terms": [
+        [
+         "TEV",
+         "Total enterprise value: the price of a company’s equity plus its debt, less its cash."
+        ],
+        [
+         "EBITDA",
+         "Earnings before interest, taxes, depreciation and amortization."
+        ],
+        [
+         "Adjusted EBITDA",
+         "EBITDA after removing one-time costs and owner expenses that a buyer would not continue."
+        ],
+        [
+         "Lower middle market",
+         "In GF Data’s survey, companies valued at $10 million to $500 million."
+        ]
+       ]
       },
       {
        "type": "ladder",
@@ -5085,7 +5183,17 @@
         "date": null,
         "status": "expected"
        },
-       "owner": "Buyers paid 6.3x for companies worth $10 million to $25 million and 7.4x for companies worth $25 million to $50 million. An owner who grows into the larger band gains about one turn of multiple on top of the growth."
+       "owner": "Buyers paid 6.3x for companies worth $10 million to $25 million and 7.4x for companies worth $25 million to $50 million. An owner who grows into the larger band adds about 1.1x to the multiple, in addition to the value of the growth itself.",
+       "terms": [
+        [
+         "Enterprise value",
+         "The price of a company’s equity plus its debt, less its cash."
+        ],
+        [
+         "Multiple",
+         "Enterprise value divided by annual EBITDA (earnings before interest, taxes, depreciation and amortization)."
+        ]
+       ]
       },
       {
        "type": "ladder",
@@ -5147,7 +5255,13 @@
         "date": null,
         "status": "expected"
        },
-       "owner": "Owners in industries selling below their long-run average, such as technology at 6.4x against 8.4x, face a weaker market for a sale today than owners in healthcare services."
+       "owner": "Owners in industries selling below their long-run average, such as technology at 6.4x against 8.4x, face a weaker market for a sale today than owners in healthcare services.",
+       "terms": [
+        [
+         "Multiple",
+         "Enterprise value divided by annual EBITDA."
+        ]
+       ]
       },
       {
        "type": "ladder",
@@ -5184,7 +5298,21 @@
          "$350,000 (+17%)"
         ]
        ],
-       "owner": "For a $30 million company, these businesses are add-on targets. Buying earnings at 2.3x to 3.7x owner cash flow adds value when the buyer itself would sell at about 7x."
+       "owner": "For a $30 million company, these businesses are add-on targets. Buying earnings at 2.3x to 3.7x owner cash flow adds value when the buyer itself would sell at about 7x.",
+       "terms": [
+        [
+         "Main Street business",
+         "A business, usually priced under $5 million, sold through a business broker."
+        ],
+        [
+         "Owner cash flow",
+         "Pre-tax earnings plus the owner’s salary and benefits, interest, depreciation and one-time costs, also called seller’s discretionary earnings."
+        ],
+        [
+         "Add-on acquisition",
+         "A smaller company bought and combined into an existing business."
+        ]
+       ]
       }
      ]
     },
@@ -5257,7 +5385,13 @@
         "date": null,
         "status": "expected"
        },
-       "owner": "An owner selling a $20 million business should expect buyers to ask for $2 million to $3.6 million of seller financing, and should negotiate its rate, term and security."
+       "owner": "An owner selling a $20 million business should expect buyers to ask for $2 million to $3.6 million of seller financing, and should negotiate its rate, term and security.",
+       "terms": [
+        [
+         "Seller note",
+         "Part of the purchase price that the seller lends to the buyer, repaid over several years."
+        ]
+       ]
       },
       {
        "type": "ladder",
@@ -5292,7 +5426,13 @@
         "date": null,
         "status": "expected"
        },
-       "owner": "A buyer that targets a 25% return pays less than one that targets 20%. Owners who reduce customer concentration or owner dependence before a sale lower the return buyers require."
+       "owner": "A buyer that targets a 25% return pays less than one that targets 20%. Owners who reduce customer concentration or owner dependence before a sale lower the return buyers require.",
+       "terms": [
+        [
+         "IRR",
+         "Internal rate of return: the annual return a buyer expects over the years it owns a company."
+        ]
+       ]
       }
      ]
     }
@@ -5489,13 +5629,23 @@
         "hi": 5.5
        },
        "meaning": "The prime rate rose to 7.25% on December 10, after the Federal Reserve's increase. Most lines of credit and SBA 7(a) loans carry prime plus a margin, and prime moves with the Fed's target rate.",
-       "source": "Month-end value. Federal Reserve H.15 (FRED PRIME); bank announcements December 9–10, 2026.",
+       "source": "Month-end value. Federal Reserve H.15 (FRED PRIME). Bank announcements December 9–10, 2026.",
        "next": {
         "text": "Fed decision Jan 27, 2027",
         "date": "2027-01-27",
         "status": "confirmed"
        },
-       "owner": "Each quarter-point move in prime changes interest on a $10 million line of credit by about $25,000 a year. Owners with large floating balances can compare that cost with a fixed-rate term loan."
+       "owner": "Each quarter-point move in prime changes interest on a $10 million line of credit by about $25,000 a year. Owners with large floating balances can compare that cost with a fixed-rate term loan.",
+       "terms": [
+        [
+         "Prime rate",
+         "The rate banks quote their most creditworthy borrowers, set at the federal funds rate plus 3 points."
+        ],
+        [
+         "SBA 7(a)",
+         "The Small Business Administration’s main loan guarantee program."
+        ]
+       ]
       },
       {
        "type": "line",
@@ -5673,7 +5823,13 @@
         "date": null,
         "status": "expected"
        },
-       "owner": "With standards close to unchanged, owners who need a new facility or a covenant change should apply now, while bank standards are stable."
+       "owner": "With standards close to unchanged, owners who need a new facility or a covenant change should apply now, while bank standards are stable.",
+       "terms": [
+        [
+         "Covenant",
+         "A condition in a loan agreement, such as a minimum ratio of earnings to interest."
+        ]
+       ]
       }
      ]
     },
@@ -5715,7 +5871,17 @@
         "date": null,
         "status": "expected"
        },
-       "owner": "A company with $5 million of EBITDA can expect senior bank debt of about $15 million to $17 million at 3.0x to 3.4x."
+       "owner": "A company with $5 million of EBITDA can expect senior bank debt of about $15 million to $17 million at 3.0x to 3.4x.",
+       "terms": [
+        [
+         "Senior debt",
+         "Debt repaid first if a company fails, usually secured by its assets."
+        ],
+        [
+         "EBITDA",
+         "Earnings before interest, taxes, depreciation and amortization."
+        ]
+       ]
       },
       {
        "type": "terms",
@@ -5753,14 +5919,28 @@
          "0.35%"
         ]
        ],
-       "meaning": "Asset-based lenders advance a median 88% against receivables and 63% against high-quality inventory. These lines lend against assets rather than cash flow, which can provide more availability when earnings are uneven. Receivables support 25 points more borrowing per dollar than high-quality inventory.",
+       "meaning": "Asset-based lenders advance a median 88% against receivables and 63% against high-quality inventory. Asset-based lenders size these lines by receivables and inventory, so a company can borrow against its assets when earnings are uneven. Receivables support 25 points more borrowing per dollar than high-quality inventory.",
        "source": "Pepperdine Private Capital Markets Report 2026, Tables 15–17 (small ABL sample).",
        "next": {
         "text": "2027 report mid-2027",
         "date": null,
         "status": "expected"
        },
-       "owner": "A company with $8 million of receivables can borrow about $7 million against them, plus about $630,000 for each $1 million of high-quality inventory."
+       "owner": "A company with $8 million of receivables can borrow about $7 million against them, plus about $630,000 for each $1 million of high-quality inventory.",
+       "terms": [
+        [
+         "ABL",
+         "Asset-based lending: a line of credit sized by receivables and inventory."
+        ],
+        [
+         "Advance rate",
+         "The share of an asset’s value that a lender will lend against."
+        ],
+        [
+         "AR",
+         "Accounts receivable: amounts customers owe on invoices."
+        ]
+       ]
       },
       {
        "type": "terms",
@@ -5793,7 +5973,17 @@
         "date": null,
         "status": "expected"
        },
-       "owner": "On $5 million of mezzanine debt, 9% to 15% cash interest costs $450,000 to $750,000 a year. Owners use it to fund a buyout or recapitalization without selling more equity."
+       "owner": "On $5 million of mezzanine debt, 9% to 15% cash interest costs $450,000 to $750,000 a year. Owners use it to fund a buyout or recapitalization without selling more equity.",
+       "terms": [
+        [
+         "Sponsor",
+         "A private equity firm that owns, or is buying, the company."
+        ],
+        [
+         "Recapitalization",
+         "A change in a company’s mix of debt and equity, often used to pay cash to its owners."
+        ]
+       ]
       },
       {
        "type": "terms",
@@ -5824,13 +6014,23 @@
         ]
        ],
        "meaning": "Credit insurance on receivables costs about 0.25% of insured sales and can raise what an asset-based lender will advance. Factoring provides cash faster at a higher cost. A 1.25% fee for the first 30 days on a $1 million to $5 million facility equals about 15% a year on a simple annualized basis.",
-       "source": "Pepperdine 2026 (Table 69, Figure 129); Allianz Trade published premium guidance.",
+       "source": "Pepperdine 2026 (Table 69, Figure 129). Allianz Trade published premium guidance.",
        "next": {
         "text": "Pepperdine 2027 mid-2027",
         "date": null,
         "status": "expected"
        },
-       "owner": "On $30 million of insured sales, a 0.25% premium costs about $75,000 a year."
+       "owner": "On $30 million of insured sales, a 0.25% premium costs about $75,000 a year.",
+       "terms": [
+        [
+         "Factoring",
+         "Selling receivables to a finance company for cash before customers pay."
+        ],
+        [
+         "AR (trade credit) insurance",
+         "Insurance that pays the seller if a customer fails to pay an invoice."
+        ]
+       ]
       }
      ]
     }
@@ -6043,7 +6243,17 @@
         "date": "2026-12-16",
         "status": "expected"
        },
-       "owner": "Wholesalers hold about 8% less stock per month of sales than a year ago. A manufacturer that buys through distributors should confirm lead times and safety stock before its busy season."
+       "owner": "Wholesalers hold about 8% less stock per month of sales than a year ago. A manufacturer that buys through distributors should confirm lead times and safety stock before its highest-volume months.",
+       "terms": [
+        [
+         "Lead time",
+         "The time between placing an order with a supplier and receiving it."
+        ],
+        [
+         "Safety stock",
+         "Extra inventory held to cover supply delays or a jump in demand."
+        ]
+       ]
       },
       {
        "type": "line",
@@ -6193,14 +6403,32 @@
          "$137,000"
         ]
        ],
-       "meaning": "U.S. manufacturers took 45.6 days to collect receivables in the third quarter, against 41.4 days on average in 2015 to 2019. They took 37.6 days to pay their own suppliers. Large public companies lengthened their payables by 2.9 days in 2025, which stretches collection times for the companies that supply them.",
-       "source": "Emerge Dynamics calculation from the Census Bureau Quarterly Financial Report via FRED (QFRD213MFGUSNO, QFR214MFGUSNO, QFR306MFGUSNO, QFR101MFGUSNO); The Hackett Group 2026 Working Capital Survey. Days are measured against quarterly sales; see the methods notes.",
+       "meaning": "U.S. manufacturers took 45.6 days to collect receivables in the third quarter, against 41.4 days on average in 2015 to 2019. They took 37.6 days to pay their own suppliers. Large public companies lengthened their payables by 2.9 days in 2025, which lengthens collection times for the companies that supply them.",
+       "source": "Emerge Dynamics calculation from the Census Bureau Quarterly Financial Report via FRED (QFRD213MFGUSNO, QFR214MFGUSNO, QFR306MFGUSNO, QFR101MFGUSNO). The Hackett Group 2026 Working Capital Survey. Days are measured against quarterly sales. See the methods notes.",
        "next": {
         "text": "Q4 2026 report Mar 2027",
         "date": null,
         "status": "expected"
        },
-       "owner": "For a $30 million supplier, large customers that pay about three days slower tie up about $250,000 more in receivables."
+       "owner": "For a $30 million supplier, large customers that pay about three days slower tie up about $250,000 more in receivables.",
+       "terms": [
+        [
+         "DSO",
+         "Days sales outstanding: receivables divided by daily sales, or the average days customers take to pay."
+        ],
+        [
+         "DPO",
+         "Days payable outstanding: payables divided by daily sales, a measure of how long a company takes to pay suppliers."
+        ],
+        [
+         "Days of inventory",
+         "Inventory divided by daily sales."
+        ],
+        [
+         "Cash conversion cycle",
+         "DSO plus days of inventory minus DPO: the days between paying for inputs and collecting from customers."
+        ]
+       ]
       },
       {
        "type": "ladder",
@@ -6246,7 +6474,17 @@
         "date": null,
         "status": "expected"
        },
-       "owner": "An owner whose DSO runs 5 days above the industry figure on $30 million of sales can release about $410,000 of cash by collecting at the industry pace."
+       "owner": "An owner whose DSO runs 5 days above the industry figure on $30 million of sales can release about $410,000 of cash by collecting at the industry pace.",
+       "terms": [
+        [
+         "DSO",
+         "Days sales outstanding: receivables divided by daily sales, or the average days customers take to pay."
+        ],
+        [
+         "Durable goods",
+         "Goods expected to last three years or more, such as machinery and vehicles."
+        ]
+       ]
       }
      ]
     },
@@ -6362,14 +6600,20 @@
         "date": "2027-01-12",
         "status": "expected"
        },
-       "owner": "A 3% price increase keeps an owner in line with competitors who are raising prices. On $30 million of sales, 3% adds $900,000 of revenue at the same volume."
+       "owner": "A 3% price increase matches what many competitors are doing. On $30 million of sales, 3% adds $900,000 of revenue at the same volume.",
+       "terms": [
+        [
+         "Net share",
+         "The percentage of owners planning increases minus the percentage planning decreases."
+        ]
+       ]
       },
       {
        "type": "fact",
        "eyebrow": "Business confidence · Quarterly",
        "title": "CEO Confidence (The Conference Board)",
        "display": "46",
-       "unitNote": "Q4 2026; below 50 means more negative than positive answers",
+       "unitNote": "Q4 2026 · below 50 means more negative than positive answers",
        "facts": [
         [
          "Q3 2026",
@@ -6385,7 +6629,7 @@
         ]
        ],
        "meaning": "The Conference Board's measure of CEO confidence fell to 46 in the fourth quarter from 52 in the third, its lowest reading since the second quarter of 2025. A reading below 50 means more chief executives answered negatively than positively, and 41% expect conditions to worsen over the next six months.",
-       "source": "The Conference Board Measure of CEO Confidence, in collaboration with The Business Council, Q4 2026 (131 CEOs surveyed Sept. 21 to Oct. 5). Headline figures only; history requires a license.",
+       "source": "The Conference Board Measure of CEO Confidence, in collaboration with The Business Council, Q4 2026 (131 CEOs surveyed Sept. 21 to Oct. 5). Headline figures only. History requires a license.",
        "next": {
         "text": "Q1 2027 survey mid-Jan 2027",
         "date": null,
@@ -6586,8 +6830,8 @@
         "lo": 90,
         "hi": 98.8
        },
-       "meaning": "Consumer sentiment rose for a second month, to 55.7 in December, and has stayed below 60 since August 2025. Spending has held up regardless. Retail and restaurant sales grew 6.8% over the year to October, ahead of 3.7% inflation. The Conference Board's index, which weighs jobs more heavily, rose to 103.3 in November, and its expectations reading returned above 80, the level the Board links to recession risk.",
-       "source": "University of Michigan Surveys of Consumers (FRED UMCSENT; November final and December preliminary from the survey release). The Conference Board Consumer Confidence Survey, November 2026 (headline figures only).",
+       "meaning": "Consumer sentiment rose for a second month, to 55.7 in December, and has stayed below 60 since August 2025. Spending has continued to grow. Retail and restaurant sales grew 6.8% over the year to October, ahead of 3.7% inflation. The Conference Board's index gives more weight to the job market. It rose to 103.3 in November, and its expectations reading returned above 80, the level the Board links to recession risk.",
+       "source": "University of Michigan Surveys of Consumers (FRED UMCSENT. November final and December preliminary from the survey release). The Conference Board Consumer Confidence Survey, November 2026 (headline figures only).",
        "next": {
         "text": "Final December Dec 18, 2026",
         "date": "2026-12-18",
@@ -6603,7 +6847,13 @@
          "83.6 (below 80 signals recession)"
         ]
        ],
-       "owner": "Owners of consumer-facing businesses should plan on actual sales data more than on sentiment headlines. Households have kept spending through 17 months of low sentiment."
+       "owner": "Owners of consumer-facing businesses should plan on actual sales data. Households have kept spending through 17 months of low sentiment.",
+       "terms": [
+        [
+         "Expectations Index",
+         "The Conference Board’s measure of consumers’ six-month outlook for income, business conditions and jobs."
+        ]
+       ]
       },
       {
        "type": "line",
@@ -6855,7 +7105,7 @@
         "lo": 3.62,
         "hi": 4.55
        },
-       "meaning": "At 7.23%, the 30-year fixed mortgage rate is about a point higher than a year ago and three points above the 2015 to 2019 average. Higher mortgage rates slow home sales and the businesses tied to them, including builders, movers, furnishings and home services.",
+       "meaning": "At 7.23%, the 30-year fixed mortgage rate is about a point higher than a year ago and three points above the 2015 to 2019 average. Higher mortgage rates slow home sales and the businesses that depend on them, including builders, movers, furnishings and home services.",
        "source": "Last weekly reading of each month. Freddie Mac Primary Mortgage Market Survey via FRED.",
        "next": {
         "text": "Weekly, Thursdays · next Dec 17",
@@ -7025,7 +7275,7 @@
         "period": "2017–19",
         "label": "2017–19 level for the same month"
        },
-       "meaning": "Active listings rose 8.2% from a year earlier, to 1.16 million in November. Listings remain 4.4% below the November average for 2017 to 2019. More listings give buyers room to negotiate and slow price growth. Listings rise in summer and fall in winter, so the dashed line shows the 2017 to 2019 level for each month.",
+       "meaning": "Active listings rose 8.2% from a year earlier, to 1.16 million in November. Listings remain 4.4% below the November average for 2017 to 2019. More listings give home buyers more choice and slow price growth. Listings rise in summer and fall in winter, so the dashed line shows the 2017 to 2019 level for each month.",
        "source": "Realtor.com via FRED (ACTLISCOUUS). History begins July 2016.",
        "next": {
         "text": "December data early Jan 2027",
@@ -7095,7 +7345,7 @@
         "date": null,
         "status": "expected"
        },
-       "owner": "A home-services company in the South or West competes in markets with ample listings and falling list prices. One in the Northeast or Midwest works where supply remains 24% to 38% below normal."
+       "owner": "A home-services company in the South or West competes in markets with more listings than before the pandemic and falling list prices. One in the Northeast or Midwest works where supply remains 24% to 38% below normal."
       }
      ]
     },
@@ -7172,10 +7422,24 @@
        "facts": [
         [
          "Small business card sales, November (Fiserv)",
-         "+1.6%; transactions −1.7%; average ticket +3.3%"
+         "+1.6%"
+        ],
+        [
+         "Small business transactions, November (Fiserv)",
+         "−1.7%"
+        ],
+        [
+         "Small business average ticket, November (Fiserv)",
+         "+3.3%"
         ]
        ],
-       "owner": "Owners in the categories growing slower than inflation are selling fewer units than a year ago even where revenue is up. Tracking unit volumes alongside dollars shows the difference."
+       "owner": "Owners in the categories growing slower than inflation are selling fewer units than a year ago even where revenue is up. Tracking unit volumes alongside dollars shows the difference.",
+       "terms": [
+        [
+         "Average ticket",
+         "The average amount spent per transaction."
+        ]
+       ]
       }
      ]
     },
@@ -7388,7 +7652,13 @@
         "date": null,
         "status": "expected"
        },
-       "owner": "More small business reorganizations mean more customers and suppliers renegotiating their debts. Owners should check the payment history of small-business customers before extending credit."
+       "owner": "More small business reorganizations mean more customers and suppliers renegotiating their debts. Owners should check the payment history of small-business customers before extending credit.",
+       "terms": [
+        [
+         "Subchapter V",
+         "A faster, lower-cost Chapter 11 reorganization for small businesses below a debt limit."
+        ]
+       ]
       }
      ]
     }
@@ -7406,7 +7676,7 @@
   },
   {
    "title": "Working capital days",
-   "body": "We calculate days sales outstanding (DSO), days of inventory and days payable outstanding from the Census Bureau Quarterly Financial Report, as published on FRED. Each measure divides the quarter-end balance (trade receivables, inventories or trade payables) by that quarter's net sales per day (sales divided by 91.25). We measure all three against sales, so they compare across industries but read lower than measures based on cost of goods sold. The figures are totals across corporations in each industry, not medians, and are not seasonally adjusted, so each card compares the same quarter a year earlier. Manufacturing covers corporations of all sizes. Wholesale covers corporations with assets of $50 million or more."
+   "body": "We calculate days sales outstanding (DSO), days of inventory and days payable outstanding from the Census Bureau Quarterly Financial Report, as published on FRED. Each measure divides the quarter-end balance (trade receivables, inventories or trade payables) by that quarter's net sales per day (sales divided by 91.25). We measure all three against sales, so they compare across industries but read lower than measures based on cost of goods sold. The figures are industry totals, so large corporations weigh more heavily in them than small ones. They are not seasonally adjusted, so each card compares the same quarter a year earlier. Manufacturing covers corporations of all sizes. Wholesale covers corporations with assets of $50 million or more."
   },
   {
    "title": "Business Failure Pressure Index",
@@ -7422,7 +7692,7 @@
   },
   {
    "title": "Owner examples",
-   "body": "Each card ends with an example of what the figure means for a private company with $10 million to $100 million of revenue. The examples use round numbers, such as a $30 million company or a $10 million line of credit, and simple arithmetic on the figure shown. They are Emerge Dynamics illustrations, not forecasts, and each owner should run the numbers for their own company."
+   "body": "Each card ends with an example of what the figure means for a private company with $10 million to $100 million of revenue. The examples use round numbers, such as a $30 million company or a $10 million line of credit, and simple arithmetic on the figure shown. They are Emerge Dynamics illustrations and make no forecast. Each owner should calculate the figures for their own company."
   }
  ]
 }
@@ -7705,6 +7975,7 @@
       var rr=m.rows.slice().reverse().map(function(r){return '<tr><td>'+MON[+r[0].slice(5,7)-1]+" '"+r[0].slice(2,4)+'</td><td>'+r[1]+'K → '+r[3]+'K</td></tr>';}).join('');
       c.appendChild(el('details','tbl','<summary>See the numbers</summary><table>'+rr+'</table>'));
     } else c.classList.add('no-details');
+    if(m.terms && m.terms.length) c.appendChild(el('dl','terms','<dt class="terms-k">Terms</dt>'+m.terms.map(function(tm){return '<div><dt>'+esc(tm[0])+'</dt><dd>'+esc(tm[1])+'</dd></div>';}).join('')));
     c.appendChild(el('div','meta','<span class="src">'+esc(m.source)+'</span>'+nextText(m.next)));
     if(vizHost){ var entry={m:m, host:vizHost, tbl:tbl, rb:rb}; charted.push(entry);
       if(rb) [].forEach.call(rb.querySelectorAll('button'),function(b){ b.onclick=function(){ m._range=b.getAttribute('data-r'); drawOne(entry); }; }); }
