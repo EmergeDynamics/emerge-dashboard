@@ -206,6 +206,9 @@
   .owner-k{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8a4a0c;margin-bottom:4px}
   details.tbl{margin-top:auto;font-size:13px}
   details.tbl summary{cursor:pointer;color:var(--blue);font-size:13px}
+  details.more{margin-top:10px;font-size:13px}
+  details.more summary{cursor:pointer;color:var(--blue);font-size:13px}
+  details.more[open] summary{margin-bottom:8px}
   details.tbl table{border-collapse:collapse;width:100%;margin-top:8px;font-family:var(--mono);font-size:12px}
   details.tbl td{padding:3px 0;border-bottom:1px solid var(--divider)}
   details.tbl td+td{text-align:right;color:var(--navy)}
@@ -2066,18 +2069,16 @@
        "eyebrow": "Pay and prices · Monthly",
        "title": "Pay Growth Minus Inflation",
        "display": "−2.4 pts",
-       "unitNote": "September · pay +3.2%, prices including home buying costs +5.6%",
+       "unitNote": "September · below zero, pay is losing ground to prices",
        "decimals": 1,
        "suffix": " pts",
        "deltaUnit": " pts",
        "upIsGood": true,
        "normal": {
         "avg": 0.67,
-        "label": "2015–19 average",
-        "lo": -2.6,
-        "hi": 4.0
+        "label": "2015–19 average"
        },
-       "zeroLine": "Zero: above this line pay is rising faster than prices",
+       "zeroLine": "Shaded area below zero: prices rising faster than pay",
        "series": {
         "start": "2015-01",
         "freq": "m",
@@ -2227,40 +2228,20 @@
        },
        "facts": [
         [
-         "Pay minus prices including home buying costs, September",
-         "−2.4 pts"
-        ],
-        [
-         "Pay minus official CPI, November",
-         "−0.7 pts"
+         "Average hourly pay, year to September",
+         "+3.2%"
         ],
         [
          "Prices including home buying costs, year to September",
          "+5.6%"
         ],
         [
-         "Official CPI, year to November",
+         "Official CPI, year to September",
          "+3.7%"
-        ],
-        [
-         "Average hourly pay, year to November",
-         "+3.0%"
-        ],
-        [
-         "Pay since January 2021",
-         "+27.3%"
-        ],
-        [
-         "Official CPI since January 2021",
-         "+28.4%"
-        ],
-        [
-         "Pay after official inflation since January 2021",
-         "−0.8%"
         ]
        ],
-       "meaning": "Average hourly pay rose 3.2% in the year to September, while prices including home buying costs rose 5.6%, so pay fell 2.4 points behind. This measure adds what buyers pay for homes and their mortgage rates to the CPI, as the CPI did before 1983, and we consider it closer to what households feel. The gray line uses the official CPI, against which pay trailed by 0.7 points in November. On our measure, pay fell 19.3 points behind in September 2022, when mortgage rates more than doubled, and ran ahead of prices from June 2024 through July 2026. Since January 2021, pay has risen 27.3% and the official CPI 28.4%. The jump in spring 2020 reflects the loss of many lower-paid jobs, which raised the average without raising pay for the typical worker.",
-       "owner": "For a business with $30 million of sales and a $10 million payroll, raises that match 3.7% official inflation cost $370,000 a year. Raises that match the 5.6% rise in prices including home buying costs cost $560,000. Employees whose pay trailed prices this year have a reason to ask for the larger amount.",
+       "meaning": "Pay rose 3.2% in the year to September while prices including home buying costs rose 5.6%, so pay fell 2.4 points behind. Our measure counts mortgage rates and home prices the way the CPI counted them until 1983, which we consider closer to what households feel. On this measure, pay fell 19.3 points behind in 2022 and ran ahead only from June 2024 to July 2026.",
+       "owner": "On a $10 million payroll, raises that match 3.7% official inflation cost $370,000 a year. Matching our 5.6% measure costs $560,000.",
        "terms": [
         [
          "Average hourly pay",
@@ -2285,14 +2266,14 @@
         "date": "2026-12-29",
         "status": "expected"
        },
-       "selfLabel": "Pay minus prices including home buying costs (Emerge)",
+       "selfLabel": "Our measure (with home buying costs)",
        "clip": [
         -8,
         null
        ],
-       "scaleNote": "Chart floor −8 pts. The bold line reached −19.3 pts in September 2022.",
+       "scaleNote": "Chart floor −8 pts (2022 low −19.3 pts)",
        "compare": {
-        "label": "Pay minus official CPI",
+        "label": "Official CPI basis",
         "series": {
          "start": "2015-01",
          "freq": "m",
@@ -2447,7 +2428,27 @@
         "width": 1.25
        },
        "compareExtends": true,
-       "selfWidth": 2.75
+       "selfWidth": 2.75,
+       "zoneBelow": true,
+       "moreFacts": [
+        [
+         "Gap on the official CPI basis, November",
+         "−0.7 pts"
+        ],
+        [
+         "Pay since January 2021",
+         "+27.3%"
+        ],
+        [
+         "Official CPI since January 2021",
+         "+28.4%"
+        ],
+        [
+         "Pay after official inflation since January 2021",
+         "−0.8%"
+        ]
+       ],
+       "collapse": true
       }
      ]
     },
@@ -8546,6 +8547,7 @@
     var bg='';
     if(nm && nm.lo!=null) bg+='<rect x="0" y="'+y(nm.hi)+'" width="'+W+'" height="'+Math.max(1,y(nm.lo)-y(nm.hi))+'" fill="#efece6"/>';
     if(m.zones && tg) bg+='<rect x="0" y="0" width="'+W+'" height="'+Math.max(0,y(tg.at))+'" fill="#f6e9e7"/>';
+    if(m.zoneBelow) bg+='<rect x="0" y="'+y(0)+'" width="'+W+'" height="'+Math.max(0,H-y(0))+'" fill="#f6e9e7"/>';
     if(m.zeroLine) bg+='<line x1="0" x2="'+W+'" y1="'+y(0)+'" y2="'+y(0)+'" stroke="#9b2c2c" stroke-width="1" vector-effect="non-scaling-stroke"/>';
     if(nm && nm.byMonth){ var bmv=V.lab.map(function(l){ return nm.byMonth[MON.indexOf(l.slice(0,3))]; }); bg+=path(bmv,'#8b7d68',true).replace(/stroke-dasharray="3 3"/g,'stroke-dasharray="6 4"').replace(/stroke-width="1.75"/g,'stroke-width="1.5"'); }
     var refv = nm ? (nm.byMonth?null:nm.avg) : (tg ? tg.at : null);
@@ -8577,7 +8579,7 @@
     if(nm) lg.push('<span><i class="ref"></i>'+esc(nm.byMonth?(per+' level, same month'):(nm.label||per+' average'))+'</span>');
     if(nm && nm.lo!=null) lg.push('<span><i class="nband"></i>'+esc(nm.bandLabel||per+' typical range')+'</span>');
     if(tg) lg.push('<span><i class="ref"></i>'+esc(tg.label)+'</span>');
-    if(m.zeroLine) lg.push('<span><i class="zero"></i>'+esc(m.zeroLine)+'</span>');
+    if(m.zeroLine) lg.push('<span><i class="'+(m.zoneBelow?'zone':'zero')+'"></i>'+esc(m.zeroLine)+'</span>');
     if(m.zones) lg.push('<span><i class="zone"></i>'+esc(m.zones.above)+'</span>');
     if(lg.length) wrap.appendChild(el('div','legend',lg.join('')));
     if(pl) wrap.appendChild(pl);
@@ -8726,8 +8728,9 @@
       var rr=m.rows.slice().reverse().map(function(r){return '<tr><td>'+MON[+r[0].slice(5,7)-1]+" '"+r[0].slice(2,4)+'</td><td>'+r[1]+'K → '+r[3]+'K</td></tr>';}).join('');
       c.appendChild(el('details','tbl','<summary>See the numbers</summary><table>'+rr+'</table>'));
     } else c.classList.add('no-details');
-    if(m.terms && m.terms.length) c.appendChild(el('dl','terms','<dt class="terms-k">Terms</dt>'+m.terms.map(function(tm){return '<div><dt>'+esc(tm[0])+'</dt><dd>'+esc(tm[1])+'</dd></div>';}).join('')));
-    c.appendChild(el('div','meta','<span class="src">'+esc(m.source)+'</span>'+nextText(m.next)));
+    var tail=c; if(m.collapse){ tail=el('details','more','<summary>More detail, terms and sources</summary>'); if(m.moreFacts) tail.appendChild(rowsList(m.moreFacts)); c.appendChild(tail); }
+    if(m.terms && m.terms.length) tail.appendChild(el('dl','terms','<dt class="terms-k">Terms</dt>'+m.terms.map(function(tm){return '<div><dt>'+esc(tm[0])+'</dt><dd>'+esc(tm[1])+'</dd></div>';}).join('')));
+    tail.appendChild(el('div','meta','<span class="src">'+esc(m.source)+'</span>'+nextText(m.next)));
     if(vizHost){ var entry={m:m, host:vizHost, tbl:tbl, rb:rb}; charted.push(entry);
       if(rb) [].forEach.call(rb.querySelectorAll('button'),function(b){ b.onclick=function(){ m._range=b.getAttribute('data-r'); drawOne(entry); }; }); }
     return c;
