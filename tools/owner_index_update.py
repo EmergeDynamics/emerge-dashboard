@@ -10,7 +10,13 @@ RATE_YAGO=[6.22,6.24,6.26,6.23]        # same month a year earlier
 HPI={'US':(702.65,723.22),'FL':(811.07,822.09),'CA':(964.81,970.58),'NY':(1140.29,1202.44),'IL':(541.34,575.01),'TX':(523.60,530.96)}  # FHFA all-transactions, Q3 2025 -> Q3 2026
 HOMEINS={'US':4.0,'FL':6.8,'CA':2.3,'NY':8.2,'IL':6.0,'TX':8.7}   # Insurance.com 2026 state table; U.S. = Insurify 2026 projection
 PTAX={'US':3.0,'FL':2.7,'CA':2.0,'NY':3.0,'IL':3.0,'TX':3.0}      # FL Save Our Homes cap; CA Prop 13 2%; others ATTOM national average change
-CPI={'core':2.9,'furn':1.4,'elec':3.7,'water':5.6,'phone':1.0,'fhome':3.1,'alc':1.0,'faway':3.9,'newv':0.8,'usedv':-4.9,'gas':22.2,'vins':-3.3,'vrep':6.5,
+# Gasoline: EIA weekly retail regular gasoline (eia.gov/petroleum/gasdiesel), the mid-month week of the CPI month: [price, change from a year ago]. Illinois uses Chicago.
+GAS_WEEK='week of Nov 16'
+GAS={'US':(3.805,0.743),'FL':(3.525,0.660),'CA':(5.387,0.911),'NY':(4.063,1.005),'IL':(4.193,0.938),'TX':(3.216,0.632)}
+# Electricity: EIA Electric Power Monthly Table 5.6.A, residential cents per kWh: (same month a year earlier, latest month)
+ELEC_MONTH='October'
+ELEC={'US':(17.95,18.64),'FL':(15.72,15.38),'CA':(33.62,32.78),'NY':(27.00,28.59),'IL':(18.70,19.95),'TX':(16.03,16.17)}
+CPI={'core':2.9,'furn':1.4,'water':5.6,'phone':1.0,'fhome':3.1,'alc':1.0,'faway':3.9,'newv':0.8,'usedv':-4.9,'vins':-3.3,'vrep':6.5,
      'pub':21.5,'lodg':10.3,'hins':9.0,'med':2.5,'drug':-3.8,'ent':4.3,'pcare':3.9,'edu':3.8,'app':3.8,'misc':4.2}  # BLS CPI Table 2 (vins from BTS when BLS shows a dash; hins = KFF worker family contribution)
 # ---------- WEIGHTS: BLS CE highest 20% of income (annual dollars). U.S. 2022; CA, FL, NY, TX 2022-23 two-year averages; IL uses U.S. ----------
 K=['mort','ptax','mrio','hhops','hkeep','furn','elec','water','phone','fhome','alc','faway','vpur','gas','ovx','vins','vrep','pub','lodg','hins','med','drug','ent','pcare','edu','app','misc']
@@ -34,19 +40,20 @@ PROSE={'home':'new-home mortgage payments','travel':'travel','gas':'gasoline','h
  'dine':'dining out','other':'entertainment and education','groc':'groceries','ptax':'property tax','upkeep':'home upkeep','med':'medical care','veh':'vehicles'}
 def compute(st):
     d=dict(zip(K,CE[st])); hpi=HPI[st][1]/HPI[st][0]; hb=(hpi*RATE-1)*100; c=CPI
+    gas=GAS[st][1]/(GAS[st][0]-GAS[st][1])*100; elec=(ELEC[st][1]/ELEC[st][0]-1)*100
     items=[('home',d['mort'],hb),('ptax',d['ptax'],PTAX[st]),('hins',d['mrio']/2,HOMEINS[st]),('upkeep',d['mrio']/2,c['core']),('upkeep',d['hhops'],c['core']),
-      ('upkeep',d['hkeep']+d['furn'],c['furn']),('util',d['elec'],c['elec']),('util',d['water'],c['water']),('util',d['phone'],c['phone']),
+      ('upkeep',d['hkeep']+d['furn'],c['furn']),('util',d['elec'],elec),('util',d['water'],c['water']),('util',d['phone'],c['phone']),
       ('groc',d['fhome'],c['fhome']),('groc',d['alc'],c['alc']),('dine',d['faway'],c['faway']),('veh',d['vpur'],VEH),('veh',d['vins'],c['vins']),
-      ('veh',d['vrep'],c['vrep']),('veh',d['ovx']-d['vins']-d['vrep'],c['core']),('gas',d['gas'],c['gas']),('travel',d['pub'],c['pub']),('travel',d['lodg'],c['lodg']),
+      ('veh',d['vrep'],c['vrep']),('veh',d['ovx']-d['vins']-d['vrep'],c['core']),('gas',d['gas'],gas),('travel',d['pub'],c['pub']),('travel',d['lodg'],c['lodg']),
       ('hlth',d['hins'],c['hins']),('med',d['med'],c['med']),('med',d['drug'],c['drug']),('other',d['ent'],c['ent']),('other',d['pcare'],c['pcare']),
       ('other',d['edu'],c['edu']),('other',d['app'],c['app']),('other',d['misc'],c['misc'])]
     T=sum(i[1] for i in items); G={}
     for g,w,r in items: a=G.setdefault(g,[0,0]); a[0]+=w; a[1]+=w*r
     rows=sorted([(g,GN[g]+(', Florida homestead' if (g=='ptax' and st=='FL') else ''),round(x[1]/x[0],1),round(x[0]/T*100)) for g,x in G.items()],key=lambda r:-r[2])
     return {'tot':round(sum(i[1]*i[2] for i in items)/T,1),'stay':round(sum(i[1]*(0 if i[0]=='home' else i[2]) for i in items)/T,1),'T':T,
-            'hpi':round((hpi-1)*100,1),'rows':rows,'vshare':round(G['veh'][0]/T*100),'vchg':G['veh'][1]/G['veh'][0]}
+            'hpi':round((hpi-1)*100,1),'gas':round(gas,1),'elec':round(elec,1),'rows':rows,'vshare':round(G['veh'][0]/T*100),'vchg':G['veh'][1]/G['veh'][0]}
 def r100(x): return '{:,}'.format(int(round(x/100.0)*100))
-def pct(x): return ('+' if x>=0 else '')+f'{x}%'
+def pct(x): return ('+' if x>=0 else '\u2212')+f'{abs(x)}%'
 def view(k):
     s=compute(k); nm=NAMES[k]
     top=[PROSE[r[0]] for r in s['rows'][:4]]
@@ -56,14 +63,15 @@ def view(k):
        f"{top[0][0].upper()+top[0][1:]}, {top[1]}, {top[2]} and {top[3]} rose fastest."]
     if s['vchg']<0: m.append(f"Vehicles, {s['vshare']}% of spending, cost less, because used cars and auto insurance got cheaper.")
     if k=='US': m.append("Each item's share of spending, shown in parentheses, comes from U.S. households in the top fifth of income in 2022.")
-    elif k=='IL': m.append("Home prices and home insurance are specific to Illinois. Shares of spending are national, because the BLS does not publish Illinois spending by income.")
-    elif k in ('FL','CA'): m.append(f"Shares of spending, home prices, home insurance and property tax are specific to {nm}.")
-    else: m.append(f"Shares of spending, home prices and home insurance are specific to {nm}.")
+    elif k=='IL': m.append("Gasoline uses Chicago prices. Electricity, home prices and home insurance are specific to Illinois. Shares of spending are national, because the BLS does not publish Illinois spending by income.")
+    elif k in ('FL','CA'): m.append(f"Shares of spending, gasoline, electricity, home prices, home insurance and property tax are specific to {nm}.")
+    else: m.append(f"Shares of spending, gasoline, electricity, home prices and home insurance are specific to {nm}.")
     T=s['T']; ins=pct(HOMEINS[k])+(' (projection)' if k=='US' else '')
     return {"display":pct(s['tot']),"unitNote":f"{nm} · past 12 months, mostly to {MONTH} · {s['stay']}% with a fixed-rate mortgage",
       "items":[[f"{n} ({w}%)",v] for g,n,v,w in s['rows']],
       "facts":[["Owner household, with the cost of buying a home",pct(s['tot'])],["Owner household, fixed-rate mortgage, not moving",pct(s['stay'])]],
-      "moreFacts":[[f"Home prices, {nm}, year to third quarter",pct(s['hpi'])],[f"Home insurance, {nm}, 2026",ins],[f"Official CPI, {MONTH}",pct(CPI_HEADLINE)],[f"Reality Index, {MONTH}",pct(RI_LATEST)]],
+      "moreFacts":[[f"Gasoline, {'Chicago' if k=='IL' else nm}, {GAS_WEEK}",pct(s['gas'])],[f"Electricity, {nm}, {ELEC_MONTH}",pct(s['elec'])],
+                   [f"Home prices, {nm}, year to third quarter",pct(s['hpi'])],[f"Home insurance, {nm}, 2026",ins],[f"Official CPI, {MONTH}",pct(CPI_HEADLINE)],[f"Reality Index, {MONTH}",pct(RI_LATEST)]],
       "meaning":" ".join(m),
       "owner":(f"Owners setting their own pay or distributions can use {s['stay']}% to {s['tot']}% as their household cost increase. "
                f"On ${r100(T)} of household spending, that is ${r100(T*s['stay']/100)} to ${r100(T*s['tot']/100)} a year.")}
