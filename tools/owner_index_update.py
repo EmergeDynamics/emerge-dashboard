@@ -17,7 +17,18 @@ GAS={'US':(3.805,0.743),'FL':(3.525,0.660),'CA':(5.387,0.911),'NY':(4.063,1.005)
 ELEC_MONTH='October'
 ELEC={'US':(17.95,18.64),'FL':(15.72,15.38),'CA':(33.62,32.78),'NY':(27.00,28.59),'IL':(18.70,19.95),'TX':(16.03,16.17)}
 CPI={'core':2.9,'furn':1.4,'water':5.6,'phone':1.0,'fhome':3.1,'alc':1.0,'faway':3.9,'newv':0.8,'usedv':-4.9,'vins':-3.3,'vrep':6.5,
-     'pub':21.5,'lodg':10.3,'hins':9.0,'med':2.5,'drug':-3.8,'ent':4.3,'pcare':3.9,'edu':3.8,'app':3.8,'misc':4.2}  # BLS CPI Table 2 (vins from BTS when BLS shows a dash; hins = KFF worker family contribution)
+     'pub':21.5,'lodg':10.3,'hins':9.0,'med':2.5,'drug':-2.6,'ent':4.3,'pcare':3.9,'edu':3.8,'app':3.8,'misc':4.2}  # BLS CPI Table 2 (vins from BTS when BLS shows a dash; hins = KFF worker family contribution)
+# BLS regional CPI-U, 12-month change to the CPI month (Table 1 of each regional release; core from the release text).
+# drug = medical care commodities (the U.S. view uses the same series), med = medical care services, edu = tuition, other school fees and childcare,
+# ent = recreation, app = apparel, misc = other goods and services, core = all items less food and energy.
+REG={
+ 'NE':{'fhome':2.6,'faway':4.2,'alc':1.8,'newv':1.1,'usedv':-5.6,'med':1.8,'drug':-0.9,'ent':6.7,'edu':3.5,'app':2.0,'misc':4.3,'core':3.8},
+ 'MW':{'fhome':3.2,'faway':4.7,'alc':1.3,'newv':1.1,'usedv':-5.6,'med':3.7,'drug':-4.3,'ent':4.2,'edu':3.7,'app':2.9,'misc':2.9,'core':3.3},
+ 'S': {'fhome':2.4,'faway':3.4,'alc':-0.3,'newv':0.6,'usedv':-4.6,'med':2.3,'drug':-2.2,'ent':4.1,'edu':2.6,'app':5.6,'misc':6.1,'core':2.5},
+ 'W': {'fhome':4.2,'faway':3.5,'alc':1.5,'newv':0.6,'usedv':-4.6,'med':2.3,'drug':-2.9,'ent':2.9,'edu':5.2,'app':3.6,'misc':2.7,'core':2.5},
+}
+REGION={'US':None,'FL':'S','TX':'S','CA':'W','NY':'NE','IL':'MW'}
+REGION_NAME={'NE':'Northeast','MW':'Midwest','S':'South','W':'West'}
 # ---------- WEIGHTS: BLS CE highest 20% of income (annual dollars). U.S. 2022; CA, FL, NY, TX 2022-23 two-year averages; IL uses U.S. ----------
 K=['mort','ptax','mrio','hhops','hkeep','furn','elec','water','phone','fhome','alc','faway','vpur','gas','ovx','vins','vrep','pub','lodg','hins','med','drug','ent','pcare','edu','app','misc']
 CE={
@@ -31,7 +42,6 @@ CE['IL']=CE['US']
 # ---------- MODEL ----------
 pf=lambda r:(r/1200)/(1-(1+r/1200)**-360)
 RATE=pf(sum(RATE_NOW)/len(RATE_NOW))/pf(sum(RATE_YAGO)/len(RATE_YAGO))
-VEH=0.6*CPI['newv']+0.4*CPI['usedv']
 NAMES={'US':'U.S.','FL':'Florida','CA':'California','NY':'New York','IL':'Illinois','TX':'Texas'}
 ORDER=['US','FL','CA','NY','IL','TX']
 GN={'home':'Home buying cost, new purchase','travel':'Flights and vacation lodging','gas':'Gasoline','hlth':'Health insurance premiums','hins':'Home insurance',
@@ -39,7 +49,9 @@ GN={'home':'Home buying cost, new purchase','travel':'Flights and vacation lodgi
 PROSE={'home':'new-home mortgage payments','travel':'travel','gas':'gasoline','hlth':'health insurance premiums','hins':'home insurance','util':'utilities and phone',
  'dine':'dining out','other':'entertainment and education','groc':'groceries','ptax':'property tax','upkeep':'home upkeep','med':'medical care','veh':'vehicles'}
 def compute(st):
-    d=dict(zip(K,CE[st])); hpi=HPI[st][1]/HPI[st][0]; hb=(hpi*RATE-1)*100; c=CPI
+    d=dict(zip(K,CE[st])); hpi=HPI[st][1]/HPI[st][0]; hb=(hpi*RATE-1)*100; c=dict(CPI)
+    if REGION[st]: c.update(REG[REGION[st]])
+    VEH=0.6*c['newv']+0.4*c['usedv']
     gas=GAS[st][1]/(GAS[st][0]-GAS[st][1])*100; elec=(ELEC[st][1]/ELEC[st][0]-1)*100
     items=[('home',d['mort'],hb),('ptax',d['ptax'],PTAX[st]),('hins',d['mrio']/2,HOMEINS[st]),('upkeep',d['mrio']/2,c['core']),('upkeep',d['hhops'],c['core']),
       ('upkeep',d['hkeep']+d['furn'],c['furn']),('util',d['elec'],elec),('util',d['water'],c['water']),('util',d['phone'],c['phone']),
@@ -63,9 +75,13 @@ def view(k):
        f"{top[0][0].upper()+top[0][1:]}, {top[1]}, {top[2]} and {top[3]} rose fastest."]
     if s['vchg']<0: m.append(f"Vehicles, {s['vshare']}% of spending, cost less, because used cars and auto insurance got cheaper.")
     if k=='US': m.append("Each item's share of spending, shown in parentheses, comes from U.S. households in the top fifth of income in 2022.")
-    elif k=='IL': m.append("Gasoline uses Chicago prices. Electricity, home prices and home insurance are specific to Illinois. Shares of spending are national, because the BLS does not publish Illinois spending by income.")
-    elif k in ('FL','CA'): m.append(f"Shares of spending, gasoline, electricity, home prices, home insurance and property tax are specific to {nm}.")
-    else: m.append(f"Shares of spending, gasoline, electricity, home prices and home insurance are specific to {nm}.")
+    else:
+        rg=REGION_NAME[REGION[k]]
+        if k=='IL': m+=["Electricity, home prices and home insurance are Illinois figures, and gasoline uses Chicago prices.",
+                        f"Most other prices are BLS figures for the {rg} region. Shares of spending are national, because the BLS does not publish Illinois spending by income."]
+        else:
+            own='gasoline, electricity, home prices, home insurance and property tax' if k in ('FL','CA') else 'gasoline, electricity, home prices and home insurance'
+            m+=[f"Shares of spending, {own} are {nm} figures.",f"Most other prices are BLS figures for the {rg} region."]
     T=s['T']; ins=pct(HOMEINS[k])+(' (projection)' if k=='US' else '')
     return {"display":pct(s['tot']),"unitNote":f"{nm} · past 12 months, mostly to {MONTH} · {s['stay']}% with a fixed-rate mortgage",
       "items":[[f"{n} ({w}%)",v] for g,n,v,w in s['rows']],
