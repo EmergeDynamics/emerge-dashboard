@@ -162,6 +162,9 @@
   .legend i.zone{width:12px;height:10px;border:0;border-radius:2px;vertical-align:-1px;background:#f6e9e7;outline:1px solid #e8cfcb}
   .scale-note{margin:2px 0 8px;font-size:13.5px;font-weight:600;color:var(--navy)}
   .crange{display:flex;justify-content:flex-end;gap:0;margin:4px 0 6px}
+  .vsel{display:flex;align-items:center;gap:8px;margin:2px 0 10px}
+  .vsel .crange{justify-content:flex-start;margin:0}
+  .vsel-k{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--taupe)}
   .crange button{border:1px solid var(--border);border-left-width:0;background:var(--surface);font-family:var(--mono);font-size:11.5px;color:var(--navy);padding:4px 9px;cursor:pointer;line-height:1.2}
   .crange button:first-child{border-left-width:1px;border-radius:3px 0 0 3px}
   .crange button:last-child{border-radius:0 3px 3px 0}
@@ -600,7 +603,7 @@
      "target": "Pay Growth Minus Inflation"
     },
     {
-     "text": "Owner costs +4.8%",
+     "text": "Owner costs +5.2%",
      "target": "Owner Household Cost Index (Emerge)"
     }
    ],
@@ -2458,91 +2461,562 @@
        "type": "ladder",
        "eyebrow": "Emerge estimate · Monthly",
        "title": "Owner Household Cost Index (Emerge)",
-       "display": "+4.8%",
-       "unitNote": "Past 12 months, mostly to November · 4.0% for an owner with a fixed-rate mortgage",
-       "items": [
-        [
-         "Gasoline (4%)",
-         22.2
-        ],
-        [
-         "Flights and vacation lodging (5%)",
-         14.9
-        ],
-        [
-         "Home buying cost, new purchase (7%)",
-         11.8
-        ],
-        [
-         "Health insurance premiums (5%)",
-         9.0
-        ],
-        [
-         "Home insurance, Florida (3%)",
-         6.8
-        ],
-        [
-         "Entertainment, education and other (15%)",
-         4.1
-        ],
-        [
-         "Dining out (6%)",
-         3.9
-        ],
-        [
-         "Utilities and phone (5%)",
-         3.1
-        ],
-        [
-         "Groceries (10%)",
-         2.8
-        ],
-        [
-         "Property tax, Florida homestead (4%)",
-         2.7
-        ],
-        [
-         "Home upkeep and furnishings (14%)",
-         2.2
-        ],
-        [
-         "Medical care and drugs (2%)",
-         0.9
-        ],
-        [
-         "Vehicles, auto insurance and repairs (19%)",
-         -0.6
-        ]
-       ],
        "suffix": "%",
        "decimals": 1,
        "refLine": {
         "at": 3.7,
         "label": "Official CPI 3.7%"
        },
-       "facts": [
-        [
-         "Owner household, with the cost of buying a home",
-         "+4.8%"
-        ],
-        [
-         "Owner household, fixed-rate mortgage, not moving",
-         "+4.0%"
-        ]
-       ],
        "collapse": true,
-       "moreFacts": [
-        [
-         "Official CPI, November",
-         "+3.7%"
+       "variants": {
+        "default": "US",
+        "order": [
+         "US",
+         "FL",
+         "CA",
+         "NY",
+         "IL",
+         "TX"
         ],
-        [
-         "Reality Index, November",
-         "+4.6%"
-        ]
-       ],
-       "meaning": "We estimate that living costs for a higher-income Florida household that owns its home rose 4.8% over the past year. For a household with a fixed-rate mortgage that is not moving, the increase was 4.0%. Gasoline, flights and hotels, health insurance premiums and new mortgage payments rose fastest. Vehicles, the largest item at 19% of spending, cost less, because used cars and auto insurance got cheaper. The percentages in parentheses show each item's share of what Florida households in the top fifth of income spent in 2022 and 2023.",
-       "owner": "Owners setting their own pay or distributions can use 4.0% to 4.8% as their household cost increase. On $96,000 of household spending, that is $3,800 to $4,600 a year.",
+        "labels": {
+         "US": "U.S.",
+         "FL": "FL",
+         "CA": "CA",
+         "NY": "NY",
+         "IL": "IL",
+         "TX": "TX"
+        },
+        "data": {
+         "US": {
+          "display": "+5.2%",
+          "unitNote": "U.S. · past 12 months, mostly to November · 4.2% with a fixed-rate mortgage",
+          "items": [
+           [
+            "Gasoline (4%)",
+            22.2
+           ],
+           [
+            "Flights and vacation lodging (5%)",
+            14.5
+           ],
+           [
+            "Home buying cost, new purchase (7%)",
+            13.6
+           ],
+           [
+            "Health insurance premiums (5%)",
+            9.0
+           ],
+           [
+            "Entertainment, education and other (17%)",
+            4.1
+           ],
+           [
+            "Home insurance (3%)",
+            4.0
+           ],
+           [
+            "Dining out (7%)",
+            3.9
+           ],
+           [
+            "Utilities and phone (5%)",
+            3.1
+           ],
+           [
+            "Property tax (5%)",
+            3.0
+           ],
+           [
+            "Groceries (9%)",
+            2.8
+           ],
+           [
+            "Home upkeep and furnishings (13%)",
+            2.1
+           ],
+           [
+            "Medical care and drugs (3%)",
+            0.7
+           ],
+           [
+            "Vehicles, auto insurance and repairs (16%)",
+            -0.2
+           ]
+          ],
+          "facts": [
+           [
+            "Owner household, with the cost of buying a home",
+            "+5.2%"
+           ],
+           [
+            "Owner household, fixed-rate mortgage, not moving",
+            "+4.2%"
+           ]
+          ],
+          "moreFacts": [
+           [
+            "Home prices, U.S., year to third quarter",
+            "+2.9%"
+           ],
+           [
+            "Home insurance, U.S., 2026",
+            "+4.0% (projection)"
+           ],
+           [
+            "Official CPI, November",
+            "+3.7%"
+           ],
+           [
+            "Reality Index, November",
+            "+4.6%"
+           ]
+          ],
+          "meaning": "We estimate that living costs for a higher-income U.S. household that owns its home rose 5.2% over the past year. For a household with a fixed-rate mortgage that is not moving, the increase was 4.2%. Gasoline, travel, new-home mortgage payments and health insurance premiums rose fastest. Vehicles, 16% of spending, cost less, because used cars and auto insurance got cheaper. Each item's share of spending, shown in parentheses, comes from U.S. households in the top fifth of income in 2022.",
+          "owner": "Owners setting their own pay or distributions can use 4.2% to 5.2% as their household cost increase. On $104,100 of household spending, that is $4,400 to $5,400 a year."
+         },
+         "FL": {
+          "display": "+4.8%",
+          "unitNote": "Florida · past 12 months, mostly to November · 4.0% with a fixed-rate mortgage",
+          "items": [
+           [
+            "Gasoline (4%)",
+            22.2
+           ],
+           [
+            "Flights and vacation lodging (5%)",
+            14.9
+           ],
+           [
+            "Home buying cost, new purchase (7%)",
+            11.8
+           ],
+           [
+            "Health insurance premiums (5%)",
+            9.0
+           ],
+           [
+            "Home insurance (3%)",
+            6.8
+           ],
+           [
+            "Entertainment, education and other (15%)",
+            4.1
+           ],
+           [
+            "Dining out (6%)",
+            3.9
+           ],
+           [
+            "Utilities and phone (5%)",
+            3.1
+           ],
+           [
+            "Groceries (10%)",
+            2.8
+           ],
+           [
+            "Property tax, Florida homestead (4%)",
+            2.7
+           ],
+           [
+            "Home upkeep and furnishings (14%)",
+            2.2
+           ],
+           [
+            "Medical care and drugs (2%)",
+            0.9
+           ],
+           [
+            "Vehicles, auto insurance and repairs (19%)",
+            -0.6
+           ]
+          ],
+          "facts": [
+           [
+            "Owner household, with the cost of buying a home",
+            "+4.8%"
+           ],
+           [
+            "Owner household, fixed-rate mortgage, not moving",
+            "+4.0%"
+           ]
+          ],
+          "moreFacts": [
+           [
+            "Home prices, Florida, year to third quarter",
+            "+1.4%"
+           ],
+           [
+            "Home insurance, Florida, 2026",
+            "+6.8%"
+           ],
+           [
+            "Official CPI, November",
+            "+3.7%"
+           ],
+           [
+            "Reality Index, November",
+            "+4.6%"
+           ]
+          ],
+          "meaning": "We estimate that living costs for a higher-income household in Florida that owns its home rose 4.8% over the past year. For a household with a fixed-rate mortgage that is not moving, the increase was 4.0%. Gasoline, travel, new-home mortgage payments and health insurance premiums rose fastest. Vehicles, 19% of spending, cost less, because used cars and auto insurance got cheaper. Shares of spending, home prices, home insurance and property tax are specific to Florida.",
+          "owner": "Owners setting their own pay or distributions can use 4.0% to 4.8% as their household cost increase. On $95,600 of household spending, that is $3,800 to $4,600 a year."
+         },
+         "CA": {
+          "display": "+5.1%",
+          "unitNote": "California · past 12 months, mostly to November · 4.0% with a fixed-rate mortgage",
+          "items": [
+           [
+            "Gasoline (4%)",
+            22.2
+           ],
+           [
+            "Flights and vacation lodging (6%)",
+            14.9
+           ],
+           [
+            "Home buying cost, new purchase (10%)",
+            11.0
+           ],
+           [
+            "Health insurance premiums (5%)",
+            9.0
+           ],
+           [
+            "Entertainment, education and other (16%)",
+            4.0
+           ],
+           [
+            "Dining out (8%)",
+            3.9
+           ],
+           [
+            "Utilities and phone (5%)",
+            3.2
+           ],
+           [
+            "Groceries (9%)",
+            2.8
+           ],
+           [
+            "Home insurance (2%)",
+            2.3
+           ],
+           [
+            "Home upkeep and furnishings (12%)",
+            2.2
+           ],
+           [
+            "Property tax (6%)",
+            2.0
+           ],
+           [
+            "Medical care and drugs (2%)",
+            1.0
+           ],
+           [
+            "Vehicles, auto insurance and repairs (14%)",
+            -0.3
+           ]
+          ],
+          "facts": [
+           [
+            "Owner household, with the cost of buying a home",
+            "+5.1%"
+           ],
+           [
+            "Owner household, fixed-rate mortgage, not moving",
+            "+4.0%"
+           ]
+          ],
+          "moreFacts": [
+           [
+            "Home prices, California, year to third quarter",
+            "+0.6%"
+           ],
+           [
+            "Home insurance, California, 2026",
+            "+2.3%"
+           ],
+           [
+            "Official CPI, November",
+            "+3.7%"
+           ],
+           [
+            "Reality Index, November",
+            "+4.6%"
+           ]
+          ],
+          "meaning": "We estimate that living costs for a higher-income household in California that owns its home rose 5.1% over the past year. For a household with a fixed-rate mortgage that is not moving, the increase was 4.0%. Gasoline, travel, new-home mortgage payments and health insurance premiums rose fastest. Vehicles, 14% of spending, cost less, because used cars and auto insurance got cheaper. Shares of spending, home prices, home insurance and property tax are specific to California.",
+          "owner": "Owners setting their own pay or distributions can use 4.0% to 5.1% as their household cost increase. On $117,700 of household spending, that is $4,700 to $6,000 a year."
+         },
+         "NY": {
+          "display": "+5.3%",
+          "unitNote": "New York · past 12 months, mostly to November · 4.3% with a fixed-rate mortgage",
+          "items": [
+           [
+            "Gasoline (3%)",
+            22.2
+           ],
+           [
+            "Home buying cost, new purchase (6%)",
+            16.3
+           ],
+           [
+            "Flights and vacation lodging (8%)",
+            15.0
+           ],
+           [
+            "Health insurance premiums (4%)",
+            9.0
+           ],
+           [
+            "Home insurance (2%)",
+            8.2
+           ],
+           [
+            "Entertainment, education and other (22%)",
+            4.0
+           ],
+           [
+            "Dining out (8%)",
+            3.9
+           ],
+           [
+            "Property tax (8%)",
+            3.0
+           ],
+           [
+            "Utilities and phone (4%)",
+            2.9
+           ],
+           [
+            "Groceries (9%)",
+            2.7
+           ],
+           [
+            "Home upkeep and furnishings (10%)",
+            2.2
+           ],
+           [
+            "Medical care and drugs (3%)",
+            1.0
+           ],
+           [
+            "Vehicles, auto insurance and repairs (14%)",
+            -0.2
+           ]
+          ],
+          "facts": [
+           [
+            "Owner household, with the cost of buying a home",
+            "+5.3%"
+           ],
+           [
+            "Owner household, fixed-rate mortgage, not moving",
+            "+4.3%"
+           ]
+          ],
+          "moreFacts": [
+           [
+            "Home prices, New York, year to third quarter",
+            "+5.5%"
+           ],
+           [
+            "Home insurance, New York, 2026",
+            "+8.2%"
+           ],
+           [
+            "Official CPI, November",
+            "+3.7%"
+           ],
+           [
+            "Reality Index, November",
+            "+4.6%"
+           ]
+          ],
+          "meaning": "We estimate that living costs for a higher-income household in New York that owns its home rose 5.3% over the past year. For a household with a fixed-rate mortgage that is not moving, the increase was 4.3%. Gasoline, new-home mortgage payments, travel and health insurance premiums rose fastest. Vehicles, 14% of spending, cost less, because used cars and auto insurance got cheaper. Shares of spending, home prices and home insurance are specific to New York.",
+          "owner": "Owners setting their own pay or distributions can use 4.3% to 5.3% as their household cost increase. On $111,300 of household spending, that is $4,800 to $5,900 a year."
+         },
+         "IL": {
+          "display": "+5.5%",
+          "unitNote": "Illinois · past 12 months, mostly to November · 4.2% with a fixed-rate mortgage",
+          "items": [
+           [
+            "Gasoline (4%)",
+            22.2
+           ],
+           [
+            "Home buying cost, new purchase (7%)",
+            17.2
+           ],
+           [
+            "Flights and vacation lodging (5%)",
+            14.5
+           ],
+           [
+            "Health insurance premiums (5%)",
+            9.0
+           ],
+           [
+            "Home insurance (3%)",
+            6.0
+           ],
+           [
+            "Entertainment, education and other (17%)",
+            4.1
+           ],
+           [
+            "Dining out (7%)",
+            3.9
+           ],
+           [
+            "Utilities and phone (5%)",
+            3.1
+           ],
+           [
+            "Property tax (5%)",
+            3.0
+           ],
+           [
+            "Groceries (9%)",
+            2.8
+           ],
+           [
+            "Home upkeep and furnishings (13%)",
+            2.1
+           ],
+           [
+            "Medical care and drugs (3%)",
+            0.7
+           ],
+           [
+            "Vehicles, auto insurance and repairs (16%)",
+            -0.2
+           ]
+          ],
+          "facts": [
+           [
+            "Owner household, with the cost of buying a home",
+            "+5.5%"
+           ],
+           [
+            "Owner household, fixed-rate mortgage, not moving",
+            "+4.2%"
+           ]
+          ],
+          "moreFacts": [
+           [
+            "Home prices, Illinois, year to third quarter",
+            "+6.2%"
+           ],
+           [
+            "Home insurance, Illinois, 2026",
+            "+6.0%"
+           ],
+           [
+            "Official CPI, November",
+            "+3.7%"
+           ],
+           [
+            "Reality Index, November",
+            "+4.6%"
+           ]
+          ],
+          "meaning": "We estimate that living costs for a higher-income household in Illinois that owns its home rose 5.5% over the past year. For a household with a fixed-rate mortgage that is not moving, the increase was 4.2%. Gasoline, new-home mortgage payments, travel and health insurance premiums rose fastest. Vehicles, 16% of spending, cost less, because used cars and auto insurance got cheaper. Home prices and home insurance are specific to Illinois. Shares of spending are national, because the BLS does not publish Illinois spending by income.",
+          "owner": "Owners setting their own pay or distributions can use 4.2% to 5.5% as their household cost increase. On $104,100 of household spending, that is $4,400 to $5,700 a year."
+         },
+         "TX": {
+          "display": "+4.7%",
+          "unitNote": "Texas · past 12 months, mostly to November · 4.0% with a fixed-rate mortgage",
+          "items": [
+           [
+            "Gasoline (4%)",
+            22.2
+           ],
+           [
+            "Flights and vacation lodging (4%)",
+            14.5
+           ],
+           [
+            "Home buying cost, new purchase (6%)",
+            11.9
+           ],
+           [
+            "Health insurance premiums (6%)",
+            9.0
+           ],
+           [
+            "Home insurance (2%)",
+            8.7
+           ],
+           [
+            "Entertainment, education and other (17%)",
+            4.1
+           ],
+           [
+            "Dining out (8%)",
+            3.9
+           ],
+           [
+            "Utilities and phone (6%)",
+            3.2
+           ],
+           [
+            "Property tax (6%)",
+            3.0
+           ],
+           [
+            "Groceries (8%)",
+            2.9
+           ],
+           [
+            "Home upkeep and furnishings (11%)",
+            2.1
+           ],
+           [
+            "Medical care and drugs (3%)",
+            0.8
+           ],
+           [
+            "Vehicles, auto insurance and repairs (19%)",
+            -0.7
+           ]
+          ],
+          "facts": [
+           [
+            "Owner household, with the cost of buying a home",
+            "+4.7%"
+           ],
+           [
+            "Owner household, fixed-rate mortgage, not moving",
+            "+4.0%"
+           ]
+          ],
+          "moreFacts": [
+           [
+            "Home prices, Texas, year to third quarter",
+            "+1.4%"
+           ],
+           [
+            "Home insurance, Texas, 2026",
+            "+8.7%"
+           ],
+           [
+            "Official CPI, November",
+            "+3.7%"
+           ],
+           [
+            "Reality Index, November",
+            "+4.6%"
+           ]
+          ],
+          "meaning": "We estimate that living costs for a higher-income household in Texas that owns its home rose 4.7% over the past year. For a household with a fixed-rate mortgage that is not moving, the increase was 4.0%. Gasoline, travel, new-home mortgage payments and health insurance premiums rose fastest. Vehicles, 19% of spending, cost less, because used cars and auto insurance got cheaper. Shares of spending, home prices and home insurance are specific to Texas.",
+          "owner": "Owners setting their own pay or distributions can use 4.0% to 4.7% as their household cost increase. On $100,100 of household spending, that is $4,000 to $4,700 a year."
+         }
+        }
+       },
        "terms": [
         [
          "Basket",
@@ -2550,14 +3024,14 @@
         ],
         [
          "Cost of buying a home",
-         "Monthly principal and interest on a new 30-year mortgage for a Florida home, using FHFA's Florida house price index and Freddie Mac's mortgage rate."
+         "Monthly principal and interest on a new 30-year mortgage, using FHFA's house price index for the area shown and Freddie Mac's mortgage rate."
         ],
         [
          "Fixed-rate owner",
          "An owner whose mortgage payment does not change. For this owner the index counts no change in the house payment."
         ]
        ],
-       "source": "Emerge Dynamics calculation. Weights: BLS Consumer Expenditure Survey, Florida, highest 20% of income, 2022 to 2023 average. Rent, pensions and charitable gifts are excluded, and home insurance is set at half of the survey's maintenance, repairs and insurance line. Prices: BLS CPI, 12 months to November 2026. BTS (auto insurance). KFF 2026 Employer Health Benefits Survey (worker contribution, family coverage). Insurance.com 2026 (Florida home insurance). Florida Save Our Homes 2026 cap (property tax). FHFA Florida house price index, third quarter, and Freddie Mac rates for November (cost of buying a home). Home maintenance, household services and other vehicle costs use core CPI.",
+       "source": "Emerge Dynamics calculation. Weights: BLS Consumer Expenditure Survey, highest 20% of income: U.S. 2022 (also used for Illinois); California, Florida, New York and Texas, 2022 to 2023 averages. Rent, pensions and charitable gifts are excluded, and home insurance is half of the survey's maintenance, repairs and insurance line. Prices: BLS CPI, 12 months to November 2026, for all areas. BTS (auto insurance). KFF 2026 Employer Health Benefits Survey (family coverage, worker contribution). Home insurance: Insurance.com 2026 state averages, and Insurify's 2026 projection for the U.S. Property tax: Florida Save Our Homes 2026 cap, California Proposition 13 limit of 2%, and ATTOM's 2025 national average increase of 3% elsewhere. Cost of buying a home: FHFA all-transactions house price index for the U.S. or state, third quarter, and Freddie Mac rates for November. Home maintenance, household services and other vehicle costs use core CPI. Gasoline and electricity use national CPI.",
        "next": {
         "text": "December CPI Jan 13, 2027",
         "date": "2027-01-13",
@@ -7790,7 +8264,7 @@
        "facts": [
         [
          "Raised prices in November (net)",
-         "30% (long-run average: 14%)"
+         "30% (average 14%)"
         ],
         [
          "Inventory too low (net)",
@@ -8939,7 +9413,7 @@
   },
   {
    "title": "Owner household cost index",
-   "body": "The index weights 27 spending items by what Florida households in the top fifth of income spent in 2022 and 2023. The weights come from the BLS Consumer Expenditure Survey, and each item takes its latest 12-month price change. Housing counts a new mortgage payment, property tax at the Save Our Homes cap and Florida home insurance. These replace the CPI's rental estimate. Health insurance uses KFF's survey of what workers pay for family coverage. A second figure covers a household with a fixed-rate mortgage that is not moving, whose house payment does not change. The weights are our choice and are shown on the card so readers can check them."
+   "body": "The index weights 27 spending items by what households in the top fifth of income spend, using the BLS Consumer Expenditure Survey. Each item gets its latest 12-month price change. The U.S. view uses national spending. The Florida, California, New York and Texas views use each state's spending, home prices and home insurance. Illinois uses national spending with Illinois home prices and home insurance. Housing counts a new mortgage payment, property tax and home insurance. These replace the CPI's rental estimate. Health insurance uses KFF's survey of what workers pay for family coverage. A second figure covers a household with a fixed-rate mortgage that is not moving, whose house payment does not change. The weights are our choice and are shown on the card so readers can check them."
   },
   {
    "title": "Gaps in the data",
@@ -9182,9 +9656,14 @@
   /* ---------- card ---------- */
   var charted=[];
   function card(m){
+    if(m.variants && !m._base){ var vk=m._v||m.variants.default; return card(Object.assign({},m,m.variants.data[vk],{_base:m,_vk:vk})); }
     var c=el('article','card'+(m.wide?' wide':'')); c.id=slug(m.title); c.tabIndex=-1;
     c.appendChild(el('p','eyebrow',esc(m.eyebrow)));
     c.appendChild(el('h4',null,esc(m.title)));
+    if(m._base){ var vw=el('div','vsel'); vw.appendChild(el('span','vsel-k','Show')); var vs=el('div','crange'); vs.setAttribute('role','group'); vs.setAttribute('aria-label','Choose an area for '+m.title);
+      m._base.variants.order.forEach(function(k){ var b=el('button',null,esc(m._base.variants.labels[k]||k)); b.type='button'; b.setAttribute('aria-pressed',k===m._vk?'true':'false');
+        b.onclick=function(){ m._base._v=k; var nc=card(m._base); c.parentNode.replaceChild(nc,c); var nb=nc.querySelector('.vsel button[aria-pressed="true"]'); if(nb) nb.focus(); }; vs.appendChild(b); });
+      vw.appendChild(vs); c.appendChild(vw); }
     c.appendChild(el('div','value',esc(m.display)+(m.unitNote?'<small>'+esc(m.unitNote)+'</small>':'')));
     var vizHost=null, tbl=null;
     if(m.type==='line' || m.type==='bars'){
