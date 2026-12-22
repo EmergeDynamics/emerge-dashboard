@@ -503,8 +503,7 @@
   To update: edit only this JSON block. Series are {start, freq, values} (oldest to newest; null for a period with no published figure). "next" gives the next release (date as YYYY-MM-DD when known).
   Sign-ups post to the Zoho CRM webform "Private Company Dashboard Updates" (see the subscribe form markup); they are not configured here.
 -->
-<script id="dashboard-data" type="application/json">
-{
+<script id="dashboard-data" type="application/json">{
  "updated": "December 21, 2026",
  "defaultRange": "5y",
  "takeaways": [
@@ -592,6 +591,10 @@
     {
      "text": "U-6 unemployment 7.5%",
      "target": "U-6 Unemployment Rate (includes involuntary part-time)"
+    },
+    {
+     "text": "Pay vs prices −0.7 pts",
+     "target": "Pay Growth Minus Inflation"
     }
    ],
    "groups": [
@@ -1974,6 +1977,304 @@
         "status": "expected"
        },
        "owner": "Owners who judge real growth against the official CPI may overstate it. A $30 million company whose sales rose 5% in the year to September grew 1.3% after official inflation and shrank 0.6% after inflation on this measure."
+      },
+      {
+       "type": "ladder",
+       "eyebrow": "Cost of living · Monthly",
+       "title": "Cost of Living Since January 2021",
+       "display": "+28.4%",
+       "unitNote": "Consumer prices, January 2021 to November 2026 · yearly rate now 3.7%",
+       "items": [
+        [
+         "Mortgage payment, new home",
+         83.5
+        ],
+        [
+         "Gasoline",
+         55.6
+        ],
+        [
+         "Electricity",
+         44.1
+        ],
+        [
+         "Restaurant meals",
+         33.9
+        ],
+        [
+         "Rent",
+         31.3
+        ],
+        [
+         "Groceries",
+         28.5
+        ],
+        [
+         "All consumer prices (CPI)",
+         28.4
+        ]
+       ],
+       "suffix": "%",
+       "decimals": 1,
+       "refLine": {
+        "at": 27.3,
+        "label": "Pay +27.3%"
+       },
+       "facts": [
+        [
+         "All consumer prices, past year",
+         "+3.7%"
+        ],
+        [
+         "All consumer prices, past two years",
+         "+6.5%"
+        ],
+        [
+         "All consumer prices, since January 2021",
+         "+28.4%"
+        ]
+       ],
+       "meaning": "Consumer prices are 28.4% higher than in January 2021, while the yearly rate is now 3.7%. Each year's increase builds on the last, and the 2021 to 2022 surge has not reversed. Gasoline, electricity, restaurant meals and rent rose faster than the average. The vertical line marks the 27.3% rise in average hourly pay over the same period. The CPI leaves out borrowing costs. With 20% down, the monthly payment on a median-priced new home rose 83.5%, from about $1,160 to $2,125, as mortgage rates went from 2.74% to 7.15%.",
+       "owner": "Owners who raised prices 28% since January 2021 have matched the CPI. Energy and housing costs climbed more. A company that paid $500,000 a year for electricity in early 2021 pays about $720,000 today if its rates followed the national index.",
+       "terms": [
+        [
+         "CPI",
+         "Consumer Price Index: the Bureau of Labor Statistics measure of prices for a fixed basket of goods and services that urban households buy."
+        ],
+        [
+         "Cumulative change",
+         "The total change from January 2021 to November 2026, as opposed to the change over the latest 12 months."
+        ],
+        [
+         "Median new home",
+         "The middle sale price of new houses sold in the quarter, from the Census Bureau: $355,000 in early 2021 and $393,300 in the third quarter of 2026."
+        ],
+        [
+         "Average hourly pay",
+         "Average hourly earnings of all private-sector employees, before taxes, from the monthly jobs report."
+        ]
+       ],
+       "source": "Bureau of Labor Statistics CPI indexes, seasonally adjusted, via FRED (CPIAUCSL, CUSR0000SETB01, CUSR0000SEHF01, CUSR0000SEFV, CUSR0000SEHA, CUSR0000SAF11). Average hourly earnings, BLS (CES0500000003). Mortgage payment: Emerge Dynamics calculation, 30-year fixed with 20% down, from Census median new-home prices (Q1 2021 and Q3 2026) and Freddie Mac rates (January 2021 average and week of December 17, 2026).",
+       "next": {
+        "text": "December CPI Jan 13, 2027",
+        "date": "2027-01-13",
+        "status": "confirmed"
+       }
+      },
+      {
+       "type": "line",
+       "eyebrow": "Pay and prices · Monthly",
+       "title": "Pay Growth Minus Inflation",
+       "display": "−0.7 pts",
+       "unitNote": "November · pay +3.0%, prices +3.7%",
+       "decimals": 1,
+       "suffix": " pts",
+       "deltaUnit": " pts",
+       "upIsGood": true,
+       "normal": {
+        "avg": 1.19,
+        "label": "2015–19 average",
+        "lo": -0.1,
+        "hi": 2.5
+       },
+       "zeroLine": "Zero: above this line pay is rising faster than prices",
+       "series": {
+        "start": "2015-01",
+        "freq": "m",
+        "values": [
+         2.2,
+         1.9,
+         2.3,
+         2.5,
+         2.3,
+         2.0,
+         2.0,
+         2.1,
+         2.2,
+         2.3,
+         1.9,
+         1.8,
+         1.1,
+         1.4,
+         1.5,
+         1.5,
+         1.4,
+         1.6,
+         1.9,
+         1.3,
+         1.1,
+         1.2,
+         0.9,
+         0.6,
+         -0.0,
+         0.0,
+         0.2,
+         0.3,
+         0.6,
+         0.9,
+         0.9,
+         0.7,
+         0.6,
+         0.3,
+         0.3,
+         0.6,
+         0.7,
+         0.4,
+         0.4,
+         0.3,
+         0.1,
+         0.0,
+         -0.1,
+         0.5,
+         0.8,
+         0.8,
+         1.2,
+         1.6,
+         1.7,
+         2.1,
+         1.5,
+         1.3,
+         1.5,
+         1.9,
+         1.6,
+         1.7,
+         1.4,
+         1.4,
+         1.2,
+         0.7,
+         0.5,
+         0.8,
+         2.0,
+         7.8,
+         6.5,
+         4.4,
+         3.9,
+         3.5,
+         3.4,
+         3.4,
+         3.4,
+         4.0,
+         3.9,
+         3.6,
+         1.9,
+         -3.6,
+         -2.7,
+         -1.5,
+         -1.1,
+         -0.9,
+         -0.4,
+         -0.8,
+         -1.4,
+         -2.1,
+         -1.9,
+         -2.6,
+         -2.6,
+         -2.5,
+         -3.0,
+         -3.7,
+         -3.0,
+         -2.9,
+         -3.1,
+         -2.7,
+         -2.0,
+         -1.6,
+         -1.9,
+         -1.2,
+         -0.4,
+         -0.3,
+         0.4,
+         1.7,
+         1.5,
+         0.8,
+         0.7,
+         1.0,
+         1.0,
+         0.7,
+         1.3,
+         0.9,
+         0.6,
+         0.6,
+         0.8,
+         0.9,
+         0.7,
+         1.4,
+         1.5,
+         1.4,
+         1.5,
+         1.2,
+         1.0,
+         1.3,
+         1.8,
+         1.6,
+         1.6,
+         1.2,
+         1.3,
+         1.1,
+         0.8,
+         null,
+         1.2,
+         1.0,
+         1.3,
+         1.3,
+         0.1,
+         -0.2,
+         -0.9,
+         -0.1,
+         -0.2,
+         -0.3,
+         -0.5,
+         null,
+         -0.7
+        ]
+       },
+       "facts": [
+        [
+         "Average hourly pay, year to November",
+         "+3.0%"
+        ],
+        [
+         "Consumer prices, year to November",
+         "+3.7%"
+        ],
+        [
+         "Pay since January 2021",
+         "+27.3%"
+        ],
+        [
+         "Prices since January 2021",
+         "+28.4%"
+        ],
+        [
+         "Pay after inflation since January 2021",
+         "−0.8%"
+        ],
+        [
+         "Pay after inflation since February 2020",
+         "+2.6%"
+        ]
+       ],
+       "meaning": "In the 12 months to November, average hourly pay rose 3.0% against a 3.7% rise in consumer prices, a gap of −0.7 points. Pay has trailed prices in every month with data since April 2026. Before that, pay outpaced prices from May 2023 through March 2026, after trailing them for two years that reached a low of −3.7 points in June 2022. Since January 2021, pay has risen 27.3% and prices 28.4%, so pay after inflation is 0.8% lower. The jump in spring 2020 reflects the loss of many lower-paid jobs, which raised the average without raising pay for the typical worker.",
+       "owner": "For a business with $30 million of sales and a $10 million payroll, raises that match 3.7% inflation cost $370,000 a year. Raises that match the past year's 3.0% pay growth cost $300,000. Employees whose pay trailed prices this year have a reason to ask for the larger amount.",
+       "terms": [
+        [
+         "Average hourly pay",
+         "Average hourly earnings of all private-sector employees, before taxes, from the monthly jobs report."
+        ],
+        [
+         "Pay after inflation",
+         "Pay growth adjusted for the rise in prices, also called real wages."
+        ],
+        [
+         "Points",
+         "The difference between two percentage rates. Pay up 3.0% and prices up 3.7% is a gap of −0.7 points."
+        ]
+       ],
+       "source": "Average hourly earnings of all private employees (BLS, seasonally adjusted, CES0500000003) minus the 12-month change in the CPI (not seasonally adjusted). Cumulative figures use the seasonally adjusted CPI. No October figures for 2025 or 2026 because of the 2025 shutdown.",
+       "next": {
+        "text": "Jobs report Jan 8, 2027 · December CPI Jan 13, 2027",
+        "date": "2027-01-13",
+        "status": "confirmed"
+       }
       }
      ]
     },
@@ -7959,6 +8260,10 @@
    "body": "PitchBook counts every U.S. private equity buyout it can identify, including add-ons too small to disclose a price. GF Data collects deals valued at $10 million to $500 million from its contributing private equity firms, so its add-on share and multiples describe the lower middle market. Platform and add-on multiples move with the mix of deals in each quarter, so we show first-half averages alongside quarterly figures. Dry powder figures reach the public with a delay of six months or more."
   },
   {
+   "title": "Pay and prices",
+   "body": "Pay growth minus inflation subtracts the 12-month change in the CPI from the 12-month change in average hourly earnings. Average hourly earnings rise when lower-paid jobs disappear, as in spring 2020, so the line can jump without any raise for the typical worker. The cost of living card measures each price from January 2021, the month before prices began to rise quickly. The mortgage payment is our calculation and covers principal and interest only."
+  },
+  {
    "title": "Gaps in the data",
    "body": "The 2025 federal shutdown stopped most October 2025 data collection. As a result, some October figures are missing, and October 2026 year-over-year changes are not available. The charts show these gaps as dashed segments. The M&A and lending figures are public headline numbers from the sources named on each card. They come from surveys, and the sources can disagree."
   },
@@ -7967,8 +8272,7 @@
    "body": "Each card ends with an example of what the figure means for a private company with $10 million to $100 million of revenue. The examples use round numbers, such as a $30 million company or a $10 million line of credit, and simple arithmetic on the figure shown. They are Emerge Dynamics illustrations and make no forecast. Each owner should calculate the figures for their own company."
   }
  ]
-}
-</script>
+}</script>
 
 <script>
 (function(){
